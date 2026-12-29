@@ -1,0 +1,232 @@
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/IslandController.java b/app/src/main/java/dev/android/dynamicisland/island/IslandController.java
+index bbc834f..48598b2 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/IslandController.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/IslandController.java
+@@ -233,6 +233,7 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
+     }
+ 
+     public void onStatusBarViewAttached(View statusBar) {
++        jellyBar = new java.lang.ref.WeakReference<>(statusBar);
+         if (placement.statusBar() == statusBar) {
+             return;
+         }
+@@ -389,7 +390,13 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
+     }
+ 
+     /** @param state SystemUI StatusBarState: 0 shade, 1 keyguard, 2 locked shade */
++    private int jellyBarState;
++    private java.lang.ref.WeakReference<android.view.View> jellyBar = new java.lang.ref.WeakReference<>(null);
++    private boolean jellyBarHidden;
++
+     public void setBarState(int state) {
++        jellyBarState = state;
++        if (state == 1 && dev.android.dynamicisland.settings.Jelly.lockscreen()) setShadeExpansion(0f);
+         placement.setBarState(state);
+     }
+ 
+@@ -418,10 +425,11 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
+ 
+     public void setShadeExpansion(float fraction) {
+         if (Looper.myLooper() != main.getLooper()) { main.post(() -> setShadeExpansion(fraction)); return; }
+-        sources.events.setShadeOpen(fraction > SHADE_OPEN_FRACTION);
++        final float shown = jellyBarState == 1 && dev.android.dynamicisland.settings.Jelly.lockscreen() ? 0f : fraction;
++        sources.events.setShadeOpen(shown > SHADE_OPEN_FRACTION);
+         IslandView view = placement.view();
+         if (view != null) {
+-            view.setShadeFraction(fraction);
++            view.setShadeFraction(shown);
+             if (view.shadeNeedsWatching()) shadeWatch.poke();
+             // Compact-pill disappearance changes no overlay card coverage. The
+             // onIslandFrame coverage token handles real card handoffs, without
+@@ -448,6 +456,12 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
+     public void onIslandFrame() {
+         placement.onFrame();
+         IslandView view = placement.view();
++        boolean hide = view != null && view.isExpanded() && dev.android.dynamicisland.settings.Jelly.hideBar();
++        if (hide != jellyBarHidden) {
++            jellyBarHidden = hide;
++            android.view.View bar = jellyBar.get();
++            if (bar != null) bar.animate().alpha(hide ? 0f : 1f).setDuration(180).start();
++        }
+         recordingInput.setTarget(view == null ? null : view.recordingInputTarget());
+         int coverage = view == null ? 0 : view.shadeCardCoverageToken();
+         if (coverage != shadeCardCoverage) {
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/IslandPlacement.java b/app/src/main/java/dev/android/dynamicisland/island/IslandPlacement.java
+index 0d19854..3419409 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/IslandPlacement.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/IslandPlacement.java
+@@ -306,8 +306,8 @@ final class IslandPlacement {
+         boolean landscapeShown = ModuleSettings.showInLandscape();
+         boolean fullscreen = statusBarWindowState != 0
+                 && !(portrait ? ModuleSettings.showInFullscreen() : landscapeShown);
+-        boolean suppressed = ((locked || dozing) && !(sleeping && sleepExitVisible))
+-                || (fullscreen && !(sleeping && sleepExitVisible)) || (landscapeSuppressed && !landscapeShown) || revealPending;
++        boolean suppressed = (((locked && !dev.android.dynamicisland.settings.Jelly.lockscreen()) || dozing) && !(sleeping && sleepExitVisible))
++                || (fullscreen && !(sleeping && sleepExitVisible)) || (landscapeSuppressed && !landscapeShown) || (revealPending && !(locked && dev.android.dynamicisland.settings.Jelly.lockscreen()));
+         if (suppressed != lastSuppressed) {
+             lastSuppressed = suppressed;
+             XLog.event("island " + (suppressed ? "hidden" : "shown") + " (keyguard=" + locked + " dozing=" + dozing + " sleeping=" + sleeping + " fullscreen=" + fullscreen
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/graphics/Spring.java b/app/src/main/java/dev/android/dynamicisland/island/graphics/Spring.java
+index 34a5695..fe3a8a6 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/graphics/Spring.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/graphics/Spring.java
+@@ -113,7 +113,7 @@ public final class Spring {
+     }
+ 
+     public void animateTo(float newTarget, Motion motion) {
+-        animateTo(newTarget, motion.response, motion.damping);
++        animateTo(newTarget, motion.response, dev.android.dynamicisland.settings.Jelly.damping(motion.damping));
+     }
+ 
+     /** Adds speed (value units per second) to give the spring a kick, e.g. for a bounce. */
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/IslandView.java b/app/src/main/java/dev/android/dynamicisland/island/view/IslandView.java
+index 50f6f8d..778b19c 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/IslandView.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/IslandView.java
+@@ -1083,6 +1083,7 @@ public final class IslandView extends View implements Choreographer.FrameCallbac
+         active |= scene.mainIn != null && !scene.mainIn.settled(t);
+         active |= scene.bubbleIn != null && !scene.bubbleIn.settled(t);
+         active |= hasContinuousMotion(dt);
++        active |= dev.android.dynamicisland.settings.Jelly.idle() && !scene.sleeping && !isFullyHidden();
+         if (scene.sleeping && isFullyHidden()) director.finishSleeping();
+         stackPainter.placeBlurs();
+         remote.sync();
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/Metrics.java b/app/src/main/java/dev/android/dynamicisland/island/view/Metrics.java
+index 9f2d941..fea3f99 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/Metrics.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/Metrics.java
+@@ -151,6 +151,7 @@ final class Metrics {
+ 
+     /** Top edge of the first card. */
+     float stackTop() {
++        if (dev.android.dynamicisland.settings.Jelly.hideBar()) return dp(8.0f);
+         return cy + (pillH / 2.0f) + dp(8.0f);
+     }
+ 
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/Shapes.java b/app/src/main/java/dev/android/dynamicisland/island/view/Shapes.java
+index 5d012cf..f176206 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/Shapes.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/Shapes.java
+@@ -41,10 +41,13 @@ final class Shapes {
+         if (scene.iMode != null) { scene.iMode.mainBounds(out); return; }
+         float w = Math.max(0.0f, sp.width.value());
+         float h = Math.max(0.0f, sp.height.value());
+-        float squash = PILL_SQUASH * clampUnit(sp.width.velocity() / m.dp(PILL_SQUASH_SPEED_DP));
+-        float stretch = PILL_STRETCH * clampUnit(sp.height.velocity() / m.dp(PILL_STRETCH_SPEED_DP));
++        float squash = dev.android.dynamicisland.settings.Jelly.squash() * PILL_SQUASH * clampUnit(sp.width.velocity() / m.dp(PILL_SQUASH_SPEED_DP));
++        float stretch = dev.android.dynamicisland.settings.Jelly.squash() * PILL_STRETCH * clampUnit(sp.height.velocity() / m.dp(PILL_STRETCH_SPEED_DP));
+         h *= 1.0f - squash;
+         w *= 1.0f - stretch;
++        float wave = dev.android.dynamicisland.settings.Jelly.wave();
++        w *= 1.0f + 0.025f * wave;
++        h *= 1.0f - 0.06f * wave;
+         h = Math.min(h, w);
+         float left = (m.cx - (w / 2.0f)) + sp.offsetX.value();
+         float top = m.cy - (h / 2.0f);
+diff --git a/app/src/main/java/dev/android/dynamicisland/settings/Jelly.java b/app/src/main/java/dev/android/dynamicisland/settings/Jelly.java
+new file mode 100644
+index 0000000..d0fb3ed
+--- /dev/null
++++ b/app/src/main/java/dev/android/dynamicisland/settings/Jelly.java
+@@ -0,0 +1,36 @@
++package dev.android.dynamicisland.settings;
++
++import android.content.SharedPreferences;
++
++/** Settings of the jelly mod: written by the app, read inside System UI. */
++public final class Jelly {
++    static final String STRENGTH = "jelly_strength";
++    static final String IDLE = "jelly_idle";
++    static final String LOCK = "jelly_lockscreen";
++
++    private static volatile int strength = 50;
++    private static volatile boolean idle = true;
++    private static volatile boolean lock = true;
++
++    static final String HIDE_BAR = "jelly_hide_bar";
++    private static volatile boolean hideBar = true;
++
++    static void load(SharedPreferences p) {
++        strength = p.getInt(STRENGTH, 50);
++        idle = p.getBoolean(IDLE, true);
++        lock = p.getBoolean(LOCK, true);
++        hideBar = p.getBoolean(HIDE_BAR, true);
++    }
++
++    public static boolean idle() { return idle; }
++    public static boolean lockscreen() { return lock; }
++    public static boolean hideBar() { return hideBar; }
++    /** 0 calm, 1 as built, 2 strong. */
++    public static float squash() { return strength / 50f; }
++    /** Lower damping rings longer. */
++    public static float damping(float d) { return d < 0.8f ? d * (1.4f - 0.8f * strength / 100f) : d; }
++    /** A slow breathing wave in -1..1, 0 while idle motion is off. */
++    public static float wave() {
++        return idle ? (float) Math.sin(android.os.SystemClock.uptimeMillis() % 1600L / 1600.0 * 2 * Math.PI) : 0f;
++    }
++}
+diff --git a/app/src/main/java/dev/android/dynamicisland/settings/ModuleSettings.java b/app/src/main/java/dev/android/dynamicisland/settings/ModuleSettings.java
+index 8485839..102f16d 100644
+--- a/app/src/main/java/dev/android/dynamicisland/settings/ModuleSettings.java
++++ b/app/src/main/java/dev/android/dynamicisland/settings/ModuleSettings.java
+@@ -739,7 +739,7 @@ public final class ModuleSettings {
+             legacyAnimation = source.getBoolean(KEY_LEGACY_ANIMATION, false);
+             applyAnimationSpeed(source);
+             iMode = source.getBoolean(KEY_I_MODE, false);
+-            alwaysVisible = source.getBoolean(KEY_ALWAYS_VISIBLE, false);
++            alwaysVisible = source.getBoolean(KEY_ALWAYS_VISIBLE, false); Jelly.load(source);
+             notchStyle = source.getBoolean(KEY_NOTCH_STYLE, false);
+             popupSeconds = readPopupSeconds(source);
+             chargingText = source.getBoolean(KEY_CHARGING_TEXT, false);
+@@ -866,7 +866,7 @@ public final class ModuleSettings {
+         legacyAnimation = settings.getBoolean(KEY_LEGACY_ANIMATION, false);
+         applyAnimationSpeed(settings);
+         iMode = settings.getBoolean(KEY_I_MODE, false);
+-        alwaysVisible = settings.getBoolean(KEY_ALWAYS_VISIBLE, false);
++        alwaysVisible = settings.getBoolean(KEY_ALWAYS_VISIBLE, false); Jelly.load(settings);
+         notchStyle = settings.getBoolean(KEY_NOTCH_STYLE, false);
+         popupSeconds = readPopupSeconds(settings);
+         chargingText = settings.getBoolean(KEY_CHARGING_TEXT, false);
+diff --git a/app/src/main/java/dev/android/dynamicisland/settings/SettingsActivity.java b/app/src/main/java/dev/android/dynamicisland/settings/SettingsActivity.java
+index d140206..5673054 100644
+--- a/app/src/main/java/dev/android/dynamicisland/settings/SettingsActivity.java
++++ b/app/src/main/java/dev/android/dynamicisland/settings/SettingsActivity.java
+@@ -337,6 +337,8 @@ public final class SettingsActivity extends Activity {
+         statusRequested = SystemClock.elapsedRealtime();
+         statusHandler.post(statusPoll);
+         ui.category(page, getString(R.string.hub_settings));
++        LinearLayout jelly = ui.card(page);
++        ui.linkRow(jelly, "Желе-мод v5", "Желе, экран блокировки, ширина", () -> open(this::jellyPage));
+         LinearLayout main = ui.card(page);
+         ui.linkRow(main, getString(R.string.ui_notifications), getString(R.string.ui_notifications_summary), () -> open(this::notificationsPage));
+         ui.linkRow(main, getString(R.string.ui_appearance), getString(R.string.ui_appearance_summary), () -> open(this::displayPage));
+@@ -407,6 +409,29 @@ public final class SettingsActivity extends Activity {
+         return ui.radioGroup(page, getString(title), getString(desc), names, tags, selected, which -> { save.accept(which); refreshPreview(sample); });
+     }
+ 
++    private void jellyPage() {
++        subPage("Желе-мод v5");
++        LinearLayout card = ui.card(page);
++        ui.switchRow(card, "Живое желе в покое", "Остров двигается без касаний. Тратит больше батареи",
++                flag(Jelly.IDLE, true), on -> prefs.edit().putBoolean(Jelly.IDLE, on).apply());
++        ui.switchRow(card, "На экране блокировки", "Содержимое будет видно без разблокировки",
++                flag(Jelly.LOCK, true), on -> prefs.edit().putBoolean(Jelly.LOCK, on).apply());
++        ui.switchRow(card, "Прятать строку состояния", "Пока остров раскрыт",
++                flag(Jelly.HIDE_BAR, true), on -> prefs.edit().putBoolean(Jelly.HIDE_BAR, on).apply());
++        ui.switchRow(card, "Закрывать строку состояния", "Растянуть таблетку почти на всю ширину",
++                flag("jelly_wide", false), on -> {
++                    int w = getResources().getConfiguration().screenWidthDp - 12;
++                    android.content.SharedPreferences.Editor e = prefs.edit().putBoolean("jelly_wide", on);
++                    if (on) e.putInt(ModuleSettings.KEY_PILL_MIN_W_DP, w).putInt(ModuleSettings.KEY_PILL_MAX_W_DP, w);
++                    else e.remove(ModuleSettings.KEY_PILL_MIN_W_DP).remove(ModuleSettings.KEY_PILL_MAX_W_DP);
++                    e.apply();
++                });
++        ui.radioGroup(page, "Сила желе", "Насколько сильно остров пружинит",
++                new CharSequence[] {"Слабо", "Средне", "Сильно", "Максимум"}, null,
++                java.util.Arrays.asList(20, 50, 75, 100).indexOf(prefs.getInt(Jelly.STRENGTH, 50)),
++                i -> prefs.edit().putInt(Jelly.STRENGTH, new int[] {20, 50, 75, 100}[i]).apply());
++    }
++
+     private void displayPage() {
+         subPage(getString(R.string.ui_appearance));
+         showPreview();
