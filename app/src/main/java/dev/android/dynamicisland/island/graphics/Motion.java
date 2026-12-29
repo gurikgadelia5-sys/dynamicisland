@@ -8,40 +8,40 @@ package dev.android.dynamicisland.island.graphics;
  */
 public final class Motion {
     /** The pill growing out of the camera hole: quick, with a lively overshoot. */
-    public static final Motion PILL_GROW = new Motion(0.42f, 0.6f);
+    public static final Motion PILL_GROW = new Motion(0.48f, 0.42f);
     /** The pill growing in height when it appears: a drop that lands and bounces once. */
-    public static final Motion PILL_DROP = new Motion(0.36f, 0.55f);
+    public static final Motion PILL_DROP = new Motion(0.42f, 0.4f);
     /** The pill resizing for new content. */
-    public static final Motion PILL_RESIZE = new Motion(0.34f, 0.72f);
+    public static final Motion PILL_RESIZE = new Motion(0.42f, 0.5f);
     /** The pill shrinking back into the camera hole when the island hides. */
-    public static final Motion PILL_SHRINK = new Motion(0.32f, 0.78f);
+    public static final Motion PILL_SHRINK = new Motion(0.36f, 0.66f);
     /** The pill pulling in while its cards open, as if it poured itself into them. */
-    public static final Motion PILL_GATHER = new Motion(0.36f, 0.7f);
+    public static final Motion PILL_GATHER = new Motion(0.42f, 0.52f);
     /** The pill swelling back after the cards were absorbed. */
-    public static final Motion PILL_REGROW = new Motion(0.4f, 0.58f);
+    public static final Motion PILL_REGROW = new Motion(0.46f, 0.4f);
 
     /** A card falling out of the pill to its place in the stack. */
-    public static final Motion CARD_DROP = new Motion(0.5f, 0.66f);
+    public static final Motion CARD_DROP = new Motion(0.54f, 0.52f);
     /** A card widening to full width. */
-    public static final Motion CARD_WIDEN = new Motion(0.44f, 0.68f);
+    public static final Motion CARD_WIDEN = new Motion(0.48f, 0.52f);
     /** A card growing to full height. */
-    public static final Motion CARD_GROW = new Motion(0.5f, 0.64f);
+    public static final Motion CARD_GROW = new Motion(0.54f, 0.5f);
     /** A card being drawn back up into the pill. */
     public static final Motion CARD_RETURN = new Motion(0.3f, 0.9f);
     /** A card narrowing and flattening on its way back. */
     public static final Motion CARD_FOLD = new Motion(0.3f, 0.9f);
 
     /** The bubble splitting off the pill. */
-    public static final Motion BUBBLE_SPLIT = new Motion(0.46f, 0.56f);
+    public static final Motion BUBBLE_SPLIT = new Motion(0.5f, 0.42f);
     /** The bubble melting back into the pill. */
     public static final Motion BUBBLE_MERGE = new Motion(0.32f, 0.82f);
 
     /** A dragged stack or card springing back after release. */
-    public static final Motion RUBBER_RELEASE = new Motion(0.44f, 0.5f);
+    public static final Motion RUBBER_RELEASE = new Motion(0.48f, 0.36f);
     /** Finger down on the pill: a quick, firm press. */
     public static final Motion PRESS_DOWN = new Motion(0.18f, 0.9f);
     /** Finger up: the pill springs back with a little wobble. */
-    public static final Motion PRESS_UP = new Motion(0.34f, 0.5f);
+    public static final Motion PRESS_UP = new Motion(0.4f, 0.34f);
 
     public final float response;
     public final float damping;
