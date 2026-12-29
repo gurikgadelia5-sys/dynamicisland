@@ -10,13 +10,13 @@ import android.graphics.RectF;
  */
 final class Shapes {
     /** How much a fast change of width flattens the pill (and of height narrows it). */
-    private static final float PILL_SQUASH = 0.12f;
-    private static final float PILL_STRETCH = 0.06f;
+    private static final float PILL_SQUASH = 0.22f;
+    private static final float PILL_STRETCH = 0.13f;
     /** Speeds (dp per second) at which the squash and stretch reach their full amount. */
     private static final float PILL_SQUASH_SPEED_DP = 900.0f;
     private static final float PILL_STRETCH_SPEED_DP = 400.0f;
     /** A card that grows in height fast narrows by this fraction (and widens a little when it bounces back). */
-    private static final float CARD_SQUASH = 0.05f;
+    private static final float CARD_SQUASH = 0.1f;
     private static final float CARD_SQUASH_SPEED_DP = 1200.0f;
     /** Keep the small shade-return overshoot in geometry, independently of opacity's 0..1 range. */
     private static final float MAX_SHADE_GATE = 1.08f;
