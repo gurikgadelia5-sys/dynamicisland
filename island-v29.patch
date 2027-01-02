@@ -1,0 +1,2729 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index 46a0301..4dcfd12 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -14,6 +14,16 @@ android {
+         versionName providers.gradleProperty('localVersionName').getOrElse('0.1.17')
+     }
+ 
++    signingConfigs {
++        debug {
++            storeFile file('island.p12')
++            storeType 'pkcs12'
++            storePassword 'android'
++            keyAlias 'androiddebugkey'
++            keyPassword 'android'
++        }
++    }
++
+     buildTypes {
+         release {
+             minifyEnabled false
+diff --git a/app/island.p12 b/app/island.p12
+new file mode 100644
+index 0000000000000000000000000000000000000000..f2bdd84eb701f661c727316fd7e9f13c43bf6ad0
+GIT binary patch
+literal 2626
+zcmai$S5y;-5{8oySV9tEkuFUF0-=Rogiwq$i3Fr09fF`B(xgcVy)Pn2uOb~>np}F5
+zriRcFP?{j1ND)Ghmp%6$ecXpRGxPs*&OFU`21TGlgMd^h0%V^Cf{fCRI)nrN02UA+
+zt6&0T=|cX9B7pgRTQmg(@Z}4M9s~qjB--B&5M}zSp@yS$QNq7l7>W~2tDd^Lc|c(b
+z27zb+C>Rax|F(f3)BqG04a7D|8|Xv@1|q=>_)PK!9Y?tpOpB?ZkzM;^D1oZrk)lNW
+zTBAOiPwYK(<RMmmI!nOjiR%&(WM-O-q>s+xYIab|-Hk|?GFcn)4|kSTweWPv*Whq@
+z++eBksR{VZoX~c@XAsKl%(|_N!GhWcSX3B;qMZ|ipW_si)}P*_pE=^ls|ig_kk%-w
+zMztIO!u9Rujd@dtbH2S_qz?`=hE{l<FAEE962DZI>3BqiPgy_5*I1UfVjT4+EJmZu
+z!<5vgc%iad>a|xd9gMlB7tKIuVY#W|X$57JR90}f4SI7@VA~lJ**C_@clj)*`KF(D
+z5)J~Vy*Ylv?{-&O#yLBRw}QB+Z6aGe2`%pWT7M-&CLr&}@%P@SI;R-uBeRkUE=$`Z
+z!{L*2Str6v@@~CbV)yxjZB<V~@)*ha*1%WTfb(_6mq@9rG3#w&&w|_?uCb}H)a;A~
+z6yRZSIway8&u|Q^S=eR$B%$Iq=ZC)w^0O*jJmoM^V(%yx9$#$}4AkH;NKg^(@L(K7
+zm_ckM=c}ZAxut)m#FZKh45Q^IhZ69iCrDAug4kpnNU|AZlRtUI{`L2@PD~BSrBtuJ
+zOrSF}ii@)quW)_*b{g~ajw<u=&;Y&i?DM?)Zw8+uroB{h<#tDMB70=U1rC{Dwc;Ro
+zXQtYW)ulL$JM+-_NlHFe!X~AS4FSVov#onG=ciinbM_*<$`oYrN}(qUsrMb+lFK@{
+z)Z(LA8V9jopQ|jnB1~%o;~yQkR+LAsmG{qkPOa({P)mL{n6VXqr4cZt;$YkMHw~#x
+zYL2pNJQ$MwAdYX#!(hPi+k#0I_FRS6@HFGJ6TvK0h#Doa-Z(zxfZgVI)Liw=s%?58
+z3s<WXaan;$#WMVu@x0lhzNH2hl~D_<QB9I)@t;p<<Kxas?tc9GILP>A(YF&&=MZC{
+zlb(RwS3e`)(RQUIUC(g^oH8n3`z7MUrA>QXZRk_U&J!N!bt4N=H@L>tQ~pkL&;~l^
+z&=6+-qE)Ez&c^f}y+<gvc*1KBQ#}$}no9A>-@<k8MzW}Iwdp94JM;GAptH)YCY4n+
+znQ52f$_QCD!9LMrIb!+_t|@ILcTY8CYwTNx1aVB=cYu<zv-NRC+*-O(-32U8QpH6J
+zYSW5UUIZNavxO%9o8Y>}cF=6ny8u?_0FILTI{JZRJM!JcEOC#R;k47SJw+EB_!2a%
+zu1m{fyDL{iG%6m8nV5`;UGqy_dOz7yIP-%B)?F>MA0Xa`B2d@=y7zwoLj3|vpf0$O
+zb1ou-2Ks-t!03RW3sdq!6#F+|SaUOzG(KF5{a0YPMzd4kt4A|gk9W-5hMm5F31E`%
+zm=Ud#+S^+!9;P$+HnskM?Zrl^&t=l{RbyTbY?anH)-Jq3M%Q;Ll6*gv{a-!Bk$;6b
+zsB{`D8N4<v+!|y{c%o^@3BF-fM}jZtooIC^>!yM21eGbwQ%7j8ouWyfXuB%gVua}}
+z6ys?qLxwSJ1ew5i<4Bk(1QJWgtzGw)dqf@yFmBGK!Yqeu;qLUPzgz#P(-+Dl878ii
+zkQ$g4JaSD`v$R(HX;3J3Wuu?L`d-O#&zu)-iF$$I{L}2Z(1+BVT_S_(W9md_-Ajtf
+zL83EHGwxgmkc3k@&-NW-J6Iy$-vr0F>C21WeRjLE{*N@3;XG_#F>|M}ceWWutnqVo
+zb${wZ&y1t&_D7#X!gf@mOIjVtmnY!cH?3&sR`%Z<HQkXSEa6Ra%L*n6`5`5~;BegN
+zH?{f3a81XK6ZH4;=`WNdPm8*(`X_(mY`t1;2{v!`c*5HC8C01%TVssc4a>#5_wyC{
+z{cJkz^y$XTCM`ZR@Mpsx`wnO5WR8AyZHm?si`dzt@~m#~I2^El)Fqu{n2pSJGMoF}
+zilEr;M}HaAU1t5e(lu`8bOJaYSki53-1Fu=Jfh4=HW*trcZ9%*#ZE`=G6mM0o#89>
+zoY3XYI~e;YZ4n|`9ZSnII2~T%DTHfHu&YZoW4M2|uyr^70amGU&@WkiYelT0KS`+b
+znLziBw28sXOVaz#1w{1x=$$1L^_9xiIPUQvDRWOb<|fSjaQs+-u)hL4Or|Kao11o0
+zZi0<BV$#DK%InC{!)!V$^M@2~%M^(t+Y=`?744iEe!%{KgGeJ4kxe|EyeQwNE<O47
+z@<LEv{zt)}m#<4Uu>m2kZi}RT(I9CyyNS+^Q1fUU9;^=(-)&CM@{yh~mr=qmR?`W)
+zhCW2%=gMP2)Ht0hc<h<fA!RR&VIOPiuVl>={N=4$o)dDOWr<r-Ml0B^;m?_!1GI}=
+z*cVHO_A@2llo`X<IK@aKgsIGf^mnyM=J)ll9+;81myee9rMfClVq0}_IF=61?=4q7
+z=I5b5BL{D}3kegq8Hc&WK|~c(s>GAjlXS)ikwWE$O}#~sb?-=|>o6=6?vn;|8)0`j
+z%pv^gRz;fj{b?5iJ_A+#0N^4V#p{nP#(xw{!)!d)HoU2HD$^obrw|H+#ir}K0TpMK
+zY<_hz_2_oK6J0L}F7Nl_r?r;yuU_2yv!?iZ2)IMfs3n+rab9<|G>u~lyyU}p&HXsj
+zO)@5^wm>c$XQh`7k$COGUf<*ze{8kl-&R!3)O;s1n<-EWGMW6J7n}jCS@&~EOOlC0
+z(W8i`9Z_Zq_b&D2mWG_VjSO(Ab2pj)1gPoNi!Ac<zko_ZBOi9hlq2P2LUMA+GvaKC
+zHW`J44{`-9$qP@DyA(V+O#HBpz0oGDL_JVIz|V(VX$oTqr?27}^rGy<sw*FegtyXs
+zXigi%vOkLe(Dw~2Sy1}cwccH8c1IBZI_accgG?W&ua|8lz$zwaksy{~mB<*TO01Yw
+zneOjxH6iK`QolO(4(^^!*W#1)SyQiMoa$)79(<?r4<e?cDqNN>SdJmO=d%`u6$sXD
+z%^x_~^%~7U!v!^p!={ts_x9>ZeQKX%&#krDem?Ww^Y)iCLLq(u7Q!sa0%o$IRkw%-
+zi6M|Hi2tP5A3RG!qR}X^-$P82yxiOXJAgaD5#R}U2ynT`jsPcsJ-`Rx47h($`J>cP
+zk|_AE?+XN^27q}t;EC=Nn1PT&Rm!NnBI_#jbLG254@Oe)2e*T2G7lA)cGKuh_N&kH
+IVgHc%zvKkF<^TWy
+
+literal 0
+HcmV?d00001
+
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/IslandController.java b/app/src/main/java/dev/android/dynamicisland/island/IslandController.java
+index bbc834f..cf701eb 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/IslandController.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/IslandController.java
+@@ -233,9 +233,11 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
+     }
+ 
+     public void onStatusBarViewAttached(View statusBar) {
++        jellyBar = new java.lang.ref.WeakReference<>(statusBar);
+         if (placement.statusBar() == statusBar) {
+             return;
+         }
++        statusBar.addOnLayoutChangeListener((v, a, b, c, d, e, f, g, h) -> dev.android.dynamicisland.settings.Jelly.styleBar(v));
+         placement.statusBarAttached(statusBar);
+         requestRefresh();
+     }
+@@ -319,6 +321,7 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
+         headsUp.setImportance(importance);
+         headsUp.setBlocked(blocked);
+         lastNotifications = new ArrayList<>(all);
++        sources.events.notePayments(all);
+         List<StatusBarNotification> snapshot = lastNotifications;
+         sources.torch.noteStockNotification(snapshot, () -> {
+             IslandView torchView = placement.view();
+@@ -389,7 +392,16 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
+     }
+ 
+     /** @param state SystemUI StatusBarState: 0 shade, 1 keyguard, 2 locked shade */
++    private int jellyBarState;
++    private java.lang.ref.WeakReference<android.view.View> jellyBar = new java.lang.ref.WeakReference<>(null);
++    private boolean jellyBarHidden;
++
+     public void setBarState(int state) {
++        android.view.View unlockBar = jellyBar.get();
++        if (jellyBarState == 1 && state == 0 && unlockBar != null && dev.android.dynamicisland.settings.Jelly.faceId()) dev.android.dynamicisland.settings.Jelly.playUnlock(unlockBar);
++        jellyBarState = state;
++        dev.android.dynamicisland.settings.Jelly.onKeyguard = state != 0;
++        if (state == 1 && dev.android.dynamicisland.settings.Jelly.lockscreen()) setShadeExpansion(0f);
+         placement.setBarState(state);
+     }
+ 
+@@ -418,10 +430,17 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
+ 
+     public void setShadeExpansion(float fraction) {
+         if (Looper.myLooper() != main.getLooper()) { main.post(() -> setShadeExpansion(fraction)); return; }
+-        sources.events.setShadeOpen(fraction > SHADE_OPEN_FRACTION);
++        final float shown = dev.android.dynamicisland.settings.Jelly.inShade() || jellyBarState == 1 && dev.android.dynamicisland.settings.Jelly.lockscreen() ? 0f : fraction;
++        sources.events.setShadeOpen(shown > SHADE_OPEN_FRACTION);
++        boolean pulled = jellyBarState != 1 && fraction > 0.3f;
++        if (pulled != dev.android.dynamicisland.settings.Jelly.shadeOpen) {
++            dev.android.dynamicisland.settings.Jelly.shadeOpen = pulled;
++            IslandView narrowed = placement.view();
++            if (narrowed != null) narrowed.jellyRetarget();
++        }
+         IslandView view = placement.view();
+         if (view != null) {
+-            view.setShadeFraction(fraction);
++            view.setShadeFraction(shown);
+             if (view.shadeNeedsWatching()) shadeWatch.poke();
+             // Compact-pill disappearance changes no overlay card coverage. The
+             // onIslandFrame coverage token handles real card handoffs, without
+@@ -448,6 +467,14 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
+     public void onIslandFrame() {
+         placement.onFrame();
+         IslandView view = placement.view();
++        android.view.View styled = jellyBar.get();
++        if (styled != null) dev.android.dynamicisland.settings.Jelly.styleBar(styled);
++        boolean hide = view != null && view.isExpanded() && dev.android.dynamicisland.settings.Jelly.hideBar();
++        if (hide != jellyBarHidden) {
++            jellyBarHidden = hide;
++            android.view.View bar = jellyBar.get();
++            if (bar != null) bar.animate().alpha(hide ? 0f : 1f).setDuration(180).start();
++        }
+         recordingInput.setTarget(view == null ? null : view.recordingInputTarget());
+         int coverage = view == null ? 0 : view.shadeCardCoverageToken();
+         if (coverage != shadeCardCoverage) {
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/IslandPlacement.java b/app/src/main/java/dev/android/dynamicisland/island/IslandPlacement.java
+index 0d19854..33595d4 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/IslandPlacement.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/IslandPlacement.java
+@@ -306,8 +306,8 @@ final class IslandPlacement {
+         boolean landscapeShown = ModuleSettings.showInLandscape();
+         boolean fullscreen = statusBarWindowState != 0
+                 && !(portrait ? ModuleSettings.showInFullscreen() : landscapeShown);
+-        boolean suppressed = ((locked || dozing) && !(sleeping && sleepExitVisible))
+-                || (fullscreen && !(sleeping && sleepExitVisible)) || (landscapeSuppressed && !landscapeShown) || revealPending;
++        boolean suppressed = (((locked && !dev.android.dynamicisland.settings.Jelly.lockscreen()) || dozing) && !(sleeping && sleepExitVisible))
++                || (fullscreen && !(locked && dev.android.dynamicisland.settings.Jelly.lockscreen()) && !(sleeping && sleepExitVisible)) || (landscapeSuppressed && !landscapeShown) || (revealPending && !(locked && dev.android.dynamicisland.settings.Jelly.lockscreen()));
+         if (suppressed != lastSuppressed) {
+             lastSuppressed = suppressed;
+             XLog.event("island " + (suppressed ? "hidden" : "shown") + " (keyguard=" + locked + " dozing=" + dozing + " sleeping=" + sleeping + " fullscreen=" + fullscreen
+@@ -434,9 +434,11 @@ final class IslandPlacement {
+                 break;
+         }
+         landscapeSuppressed = false; // the option exists because the island is wanted here
+-        view.setPillSize(ModuleSettings.pillHeightPercent(), ModuleSettings.pillMinWidthDp(), ModuleSettings.pillMaxWidthDp());
++        int length = dev.android.dynamicisland.settings.Jelly.sideLength();
++        view.setPillSize(ModuleSettings.pillHeightPercent(), length > 0 ? length : ModuleSettings.pillMinWidthDp(),
++                length > 0 ? length : ModuleSettings.pillMaxWidthDp());
+         view.setHoleTextPadding(ModuleSettings.holeTextPaddingDp());
+-        view.setGeometry(height, centre[0], centre[1], holeD, false);
++        view.setGeometry(height, centre[0] + dev.android.dynamicisland.settings.Jelly.sideAlong() * density, centre[1] + dev.android.dynamicisland.settings.Jelly.sideOut() * density, holeD, false);
+         view.setHoleMarker(-1.0f, 0.0f, 0.0f);
+         sidewaysCentreY = centre[1];
+         applyWindowHeight();
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/IslandSources.java b/app/src/main/java/dev/android/dynamicisland/island/IslandSources.java
+index 337bd12..5494d29 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/IslandSources.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/IslandSources.java
+@@ -131,7 +131,8 @@ final class IslandSources {
+         Gathered out = new Gathered();
+         List<IslandItem> items = out.items;
+         ForegroundApp.State state = foregroundApp.read();
+-        final String foreground = state.packageName;
++        // on the lock screen no app is in front, so nothing is held back
++        final String foreground = dev.android.dynamicisland.settings.Jelly.onKeyguard && dev.android.dynamicisland.settings.Jelly.lockscreen() ? "" : state.packageName;
+         try {
+             oa.collect(items, out.hiddenByForeground, out.packages, foreground, state.confirmed);
+         } catch (Throwable t) {
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/graphics/GlyphIcon.java b/app/src/main/java/dev/android/dynamicisland/island/graphics/GlyphIcon.java
+index 79b089c..6940f4e 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/graphics/GlyphIcon.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/graphics/GlyphIcon.java
+@@ -21,7 +21,7 @@ import dev.android.dynamicisland.settings.ModuleSettings;
+  */
+ public final class GlyphIcon extends Drawable {
+     /** Which pictogram to draw. {@code POWER_SAVE} is drawn as a battery with a plus cut out. */
+-    public enum Kind { BATTERY, BATTERY_CHARGING, BELL, BELL_OFF, VIBRATE, HEADPHONES, CAMERA, MIC, LOCATION, MOON, PLANE, TORCH, HOTSPOT, ROTATE_LOCK, POWER_SAVE, DOWNLOAD, SPEAKER, FINGERPRINT, FACE, PIN, CALL_ANSWER, CALL_END, CAR, BLUETOOTH, LOCK_OPEN }
++    public enum Kind { BATTERY, BATTERY_CHARGING, BELL, BELL_OFF, VIBRATE, HEADPHONES, CAMERA, MIC, LOCATION, MOON, PLANE, TORCH, HOTSPOT, ROTATE_LOCK, POWER_SAVE, DOWNLOAD, SPEAKER, FINGERPRINT, FACE, PIN, CALL_ANSWER, CALL_END, CAR, BLUETOOTH, LOCK_OPEN, WIFI, DATA, PAY }
+ 
+     private static final int INTRINSIC_SIZE_PX = 96;
+     /** An icon drawn again after this long without a draw plays from the start, like a fresh island. */
+@@ -69,6 +69,11 @@ public final class GlyphIcon extends Drawable {
+     /** True while the animation still moves, so the island keeps its frame loop running. */
+     public boolean animating() {
+         if (ModuleSettings.stillIcons()) return false;
++        if (ours() && !frozen) {
++            long[] mine = PLAYBACK.get(kind);
++            long time = SystemClock.uptimeMillis();
++            return mine == null || time - mine[1] > REPLAY_GAP_MS || time - mine[0] < 1200;
++        }
+         LottiePlayer p = player(kind);
+         if (p == null || frozen) {
+             return false;
+@@ -185,6 +190,12 @@ public final class GlyphIcon extends Drawable {
+         float cy = bounds.centerY();
+         int effectiveAlpha = Math.round((color >>> 24) * (alpha / 255f));
+         LottiePlayer player = player(kind);
++        if (ours()) {
++            paint.setXfermode(null);
++            paint.setColor((color & 0x00FFFFFF) | (effectiveAlpha << 24));
++            drawApple(c, cx, cy, s, sinceShown());
++            return;
++        }
+         if (player != null) {
+             player.setLevel(kind == Kind.BATTERY || kind == Kind.BATTERY_CHARGING || kind == Kind.POWER_SAVE ? level : -1.0f);
+             float side = Math.min(bounds.width(), bounds.height());
+@@ -516,6 +527,218 @@ public final class GlyphIcon extends Drawable {
+         c.restoreToCount(layer);
+     }
+ 
++    private boolean ours() {
++        if (kind == Kind.WIFI || kind == Kind.DATA || kind == Kind.PAY) return true;
++        if (!dev.android.dynamicisland.settings.Jelly.appleIcons()) return false;
++        switch (kind) {
++            case BELL: case BELL_OFF: case VIBRATE: case PLANE: case HOTSPOT: case POWER_SAVE:
++            case MOON: case TORCH: case ROTATE_LOCK: case LOCATION: case BLUETOOTH:
++                return true;
++            default:
++                return false;
++        }
++    }
++
++    private float sinceShown() {
++        if (frozen || ModuleSettings.stillIcons()) return 5000f;
++        long now = SystemClock.uptimeMillis();
++        long[] state = PLAYBACK.get(kind);
++        if (state == null) {
++            state = new long[] {now, now};
++            PLAYBACK.put(kind, state);
++        } else if (now - state[1] > REPLAY_GAP_MS) {
++            state[0] = now;
++        }
++        state[1] = now;
++        return now - state[0];
++    }
++
++    private static float step(float t, float from, float length) {
++        float x = Math.max(0f, Math.min(1f, (t - from) / length));
++        return 1f - (1f - x) * (1f - x);
++    }
++
++    /** One motion per switch: signal grows, arcs light up, the battery fills, the pin drops. */
++    private void drawSwitchSymbol(Canvas c, float cx, float cy, float s, float t) {
++        int save = c.save();
++        int full = paint.getColor();
++        int fullAlpha = full >>> 24;
++        paint.setStyle(Paint.Style.FILL);
++        paint.setStrokeCap(Paint.Cap.ROUND);
++        float pop = step(t, 0f, 420f);
++        float bounce = pop + (float) Math.sin(pop * Math.PI) * 0.22f;
++        switch (kind) {
++            case PAY:
++                paint.setStyle(Paint.Style.STROKE);
++                paint.setStrokeWidth(s * 0.09f);
++                rect.set(cx - s * 0.4f, cy - s * 0.4f, cx + s * 0.4f, cy + s * 0.4f);
++                float turn = step(t, 0f, 700f);
++                c.drawArc(rect, -90f + 180f * turn, 360f * turn, false, paint);
++                float first = step(t, 600f, 200f);
++                float second = step(t, 800f, 260f);
++                if (first > 0f) {
++                    c.drawLine(cx - s * 0.18f, cy + s * 0.01f, cx - s * 0.18f + s * 0.13f * first,
++                            cy + s * 0.01f + s * 0.13f * first, paint);
++                }
++                if (second > 0f) {
++                    c.drawLine(cx - s * 0.05f, cy + s * 0.14f, cx - s * 0.05f + s * 0.25f * second,
++                            cy + s * 0.14f - s * 0.28f * second, paint);
++                }
++                break;
++            case DATA:
++                for (int i = 0; i < 4; i++) {
++                    float h = s * (0.18f + i * 0.14f) * step(t, i * 150f, 300f);
++                    float x = cx - s * 0.36f + i * s * 0.2f;
++                    rect.set(x, cy + s * 0.3f - h, x + s * 0.13f, cy + s * 0.3f);
++                    c.drawRoundRect(rect, s * 0.04f, s * 0.04f, paint);
++                }
++                break;
++            case WIFI:
++                paint.setStyle(Paint.Style.STROKE);
++                paint.setStrokeWidth(s * 0.1f);
++                for (int i = 0; i < 3; i++) {
++                    float r = s * (0.08f + i * 0.21f);
++                    paint.setAlpha(Math.round(fullAlpha * (0.25f + 0.75f * step(t, i * 220f, 260f))));
++                    rect.set(cx - r, cy + s * 0.26f - r, cx + r, cy + s * 0.26f + r);
++                    c.drawArc(rect, 225f, 90f, false, paint);
++                }
++                break;
++            case HOTSPOT:
++                c.drawCircle(cx, cy, s * 0.09f * bounce, paint);
++                paint.setStyle(Paint.Style.STROKE);
++                paint.setStrokeWidth(s * 0.07f);
++                for (int i = 1; i <= 2; i++) {
++                    float grow = step(t, i * 200f, 420f);
++                    paint.setAlpha(Math.round(fullAlpha * grow));
++                    c.drawCircle(cx, cy, s * (0.08f + i * 0.15f) * grow, paint);
++                }
++                break;
++            case POWER_SAVE:
++                paint.setStyle(Paint.Style.STROKE);
++                paint.setStrokeWidth(s * 0.06f);
++                rect.set(cx - s * 0.4f, cy - s * 0.21f, cx + s * 0.32f, cy + s * 0.21f);
++                c.drawRoundRect(rect, s * 0.1f, s * 0.1f, paint);
++                c.drawLine(cx + s * 0.4f, cy - s * 0.06f, cx + s * 0.4f, cy + s * 0.06f, paint);
++                paint.setStyle(Paint.Style.FILL);
++                float fill = s * 0.58f * Math.max(0.05f, (level < 0 ? 1f : level) * step(t, 150f, 900f));
++                rect.set(cx - s * 0.33f, cy - s * 0.14f, cx - s * 0.33f + fill, cy + s * 0.14f);
++                c.drawRoundRect(rect, s * 0.05f, s * 0.05f, paint);
++                break;
++            case LOCATION:
++                c.translate(0f, -s * 0.5f * (1f - bounce));
++                drawLocation(c, cx, cy, s);
++                break;
++            case MOON:
++                c.rotate(-90f * (1f - bounce), cx, cy);
++                drawMoon(c, cx, cy, s);
++                break;
++            case ROTATE_LOCK:
++                c.rotate(-360f * (1f - step(t, 0f, 800f)), cx, cy);
++                drawRotateLock(c, cx, cy, s);
++                break;
++            case TORCH:
++                c.scale(bounce, bounce, cx, cy + s * 0.3f);
++                drawTorch(c, cx, cy, s);
++                break;
++            default:
++                c.scale(bounce, bounce, cx, cy);
++                drawBluetooth(c, cx, cy, s);
++                break;
++        }
++        paint.setStyle(Paint.Style.FILL);
++        paint.setColor(full);
++        c.restoreToCount(save);
++    }
++
++    /** Bold filled symbols in the manner of iOS, each with its own entrance; t is milliseconds since it appeared. */
++    private void drawApple(Canvas c, float cx, float cy, float s, float t) {
++        if (kind != Kind.BELL && kind != Kind.BELL_OFF && kind != Kind.VIBRATE && kind != Kind.PLANE) {
++            drawSwitchSymbol(c, cx, cy, s, t);
++            return;
++        }
++        float fade = (float) Math.exp(-t / 260f);
++        int save = c.save();
++        c.translate(cx, cy);
++        c.scale(s, s);
++        paint.setStyle(Paint.Style.FILL);
++        path.reset();
++        if (kind == Kind.PLANE) {
++            // flies in from the left and settles
++            float in = Math.min(1f, t / 450f);
++            float ease = 1f - (1f - in) * (1f - in) * (1f - in);
++            c.translate(-0.6f * (1f - ease), 0f);
++            c.rotate(90f);
++            c.scale(1f / 22f, 1f / 22f);
++            c.translate(-11.5f, -12f);
++            path.moveTo(21f, 16f);
++            path.lineTo(21f, 14f);
++            path.lineTo(13f, 9f);
++            path.lineTo(13f, 3.5f);
++            path.cubicTo(13f, 2.67f, 12.33f, 2f, 11.5f, 2f);
++            path.cubicTo(10.67f, 2f, 10f, 2.67f, 10f, 3.5f);
++            path.lineTo(10f, 9f);
++            path.lineTo(2f, 14f);
++            path.lineTo(2f, 16f);
++            path.lineTo(10f, 13.5f);
++            path.lineTo(10f, 19f);
++            path.lineTo(8f, 20.5f);
++            path.lineTo(8f, 22f);
++            path.lineTo(11.5f, 21f);
++            path.lineTo(15f, 22f);
++            path.lineTo(15f, 20.5f);
++            path.lineTo(13f, 19f);
++            path.lineTo(13f, 13.5f);
++            path.close();
++            c.drawPath(path, paint);
++        } else if (kind == Kind.VIBRATE) {
++            c.rotate((float) Math.sin(t / 22f) * 16f * fade);
++            rect.set(-0.17f, -0.34f, 0.17f, 0.34f);
++            c.drawRoundRect(rect, 0.08f, 0.08f, paint);
++            paint.setStyle(Paint.Style.STROKE);
++            paint.setStrokeWidth(0.075f);
++            paint.setStrokeCap(Paint.Cap.ROUND);
++            for (int side = -1; side <= 1; side += 2) {
++                path.reset();
++                path.moveTo(side * 0.29f, -0.22f);
++                path.lineTo(side * 0.37f, -0.11f);
++                path.lineTo(side * 0.29f, 0f);
++                path.lineTo(side * 0.37f, 0.11f);
++                path.lineTo(side * 0.29f, 0.22f);
++                c.drawPath(path, paint);
++            }
++        } else {
++            // the bell swings from its top and comes to rest
++            c.rotate((float) Math.sin(t / 55f) * 24f * fade, 0f, -0.36f);
++            path.moveTo(-0.38f, 0.22f);
++            path.cubicTo(-0.24f, 0.08f, -0.29f, -0.06f, -0.25f, -0.17f);
++            path.cubicTo(-0.21f, -0.31f, -0.1f, -0.37f, 0f, -0.37f);
++            path.cubicTo(0.1f, -0.37f, 0.21f, -0.31f, 0.25f, -0.17f);
++            path.cubicTo(0.29f, -0.06f, 0.24f, 0.08f, 0.38f, 0.22f);
++            path.close();
++            c.drawPath(path, paint);
++            c.drawCircle(0f, -0.38f, 0.06f, paint);
++            rect.set(-0.11f, 0.21f, 0.11f, 0.42f);
++            c.drawArc(rect, 0f, 180f, true, paint);
++            if (kind == Kind.BELL_OFF) {
++                float draw = Math.max(0f, Math.min(1f, (t - 120f) / 280f));
++                if (draw > 0f) {
++                    float end = -0.4f + 0.8f * draw;
++                    paint.setStyle(Paint.Style.STROKE);
++                    paint.setStrokeCap(Paint.Cap.ROUND);
++                    int color = paint.getColor();
++                    paint.setColor(0xFF000000);
++                    paint.setStrokeWidth(0.17f);
++                    c.drawLine(-0.4f, -0.4f, end, end, paint);
++                    paint.setColor(color);
++                    paint.setStrokeWidth(0.085f);
++                    c.drawLine(-0.4f, -0.4f, end, end, paint);
++                }
++            }
++        }
++        paint.setStyle(Paint.Style.FILL);
++        c.restoreToCount(save);
++    }
++
+     private void drawPlane(Canvas c, float cx, float cy, float s) {
+         paint.setStyle(Paint.Style.FILL);
+         path.reset();
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/graphics/Motion.java b/app/src/main/java/dev/android/dynamicisland/island/graphics/Motion.java
+index 14ba365..4ca2730 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/graphics/Motion.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/graphics/Motion.java
+@@ -8,40 +8,40 @@ package dev.android.dynamicisland.island.graphics;
+  */
+ public final class Motion {
+     /** The pill growing out of the camera hole: quick, with a lively overshoot. */
+-    public static final Motion PILL_GROW = new Motion(0.48f, 0.42f);
++    public static final Motion PILL_GROW = new Motion(0.42f, 0.6f);
+     /** The pill growing in height when it appears: a drop that lands and bounces once. */
+-    public static final Motion PILL_DROP = new Motion(0.42f, 0.4f);
++    public static final Motion PILL_DROP = new Motion(0.36f, 0.55f);
+     /** The pill resizing for new content. */
+-    public static final Motion PILL_RESIZE = new Motion(0.42f, 0.5f);
++    public static final Motion PILL_RESIZE = new Motion(0.34f, 0.72f);
+     /** The pill shrinking back into the camera hole when the island hides. */
+-    public static final Motion PILL_SHRINK = new Motion(0.36f, 0.66f);
++    public static final Motion PILL_SHRINK = new Motion(0.32f, 0.78f);
+     /** The pill pulling in while its cards open, as if it poured itself into them. */
+-    public static final Motion PILL_GATHER = new Motion(0.42f, 0.52f);
++    public static final Motion PILL_GATHER = new Motion(0.36f, 0.7f);
+     /** The pill swelling back after the cards were absorbed. */
+-    public static final Motion PILL_REGROW = new Motion(0.46f, 0.4f);
++    public static final Motion PILL_REGROW = new Motion(0.4f, 0.58f);
+ 
+     /** A card falling out of the pill to its place in the stack. */
+-    public static final Motion CARD_DROP = new Motion(0.54f, 0.52f);
++    public static final Motion CARD_DROP = new Motion(0.5f, 0.66f);
+     /** A card widening to full width. */
+-    public static final Motion CARD_WIDEN = new Motion(0.48f, 0.52f);
++    public static final Motion CARD_WIDEN = new Motion(0.44f, 0.68f);
+     /** A card growing to full height. */
+-    public static final Motion CARD_GROW = new Motion(0.54f, 0.5f);
++    public static final Motion CARD_GROW = new Motion(0.5f, 0.64f);
+     /** A card being drawn back up into the pill. */
+     public static final Motion CARD_RETURN = new Motion(0.3f, 0.9f);
+     /** A card narrowing and flattening on its way back. */
+     public static final Motion CARD_FOLD = new Motion(0.3f, 0.9f);
+ 
+     /** The bubble splitting off the pill. */
+-    public static final Motion BUBBLE_SPLIT = new Motion(0.5f, 0.42f);
++    public static final Motion BUBBLE_SPLIT = new Motion(0.46f, 0.56f);
+     /** The bubble melting back into the pill. */
+     public static final Motion BUBBLE_MERGE = new Motion(0.32f, 0.82f);
+ 
+     /** A dragged stack or card springing back after release. */
+-    public static final Motion RUBBER_RELEASE = new Motion(0.48f, 0.36f);
++    public static final Motion RUBBER_RELEASE = new Motion(0.44f, 0.5f);
+     /** Finger down on the pill: a quick, firm press. */
+     public static final Motion PRESS_DOWN = new Motion(0.18f, 0.9f);
+     /** Finger up: the pill springs back with a little wobble. */
+-    public static final Motion PRESS_UP = new Motion(0.4f, 0.34f);
++    public static final Motion PRESS_UP = new Motion(0.34f, 0.5f);
+ 
+     public final float response;
+     public final float damping;
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/graphics/Spring.java b/app/src/main/java/dev/android/dynamicisland/island/graphics/Spring.java
+index 34a5695..0c36835 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/graphics/Spring.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/graphics/Spring.java
+@@ -108,12 +108,28 @@ public final class Spring {
+     }
+ 
+     public void animateTo(float newTarget, float response, float dampingRatio) {
++        response = response * dev.android.dynamicisland.settings.Jelly.speed();
+         setParams(response, dampingRatio);
+         animateTo(newTarget);
+     }
+ 
+     public void animateTo(float newTarget, Motion motion) {
+-        animateTo(newTarget, motion.response, motion.damping);
++        if (dev.android.dynamicisland.settings.Jelly.appleCard() && (motion == Motion.CARD_DROP || motion == Motion.CARD_WIDEN || motion == Motion.CARD_GROW)) {
++            // one quick, barely overshooting spring for the whole card, so its sides arrive together
++            animateTo(newTarget, 0.44f, 0.76f);
++            return;
++        }
++        if (dev.android.dynamicisland.settings.Jelly.appleMotion()) {
++            if (motion == Motion.PILL_GROW || motion == Motion.PILL_RESIZE || motion == Motion.PILL_REGROW || motion == Motion.PILL_DROP) {
++                animateTo(newTarget, 0.46f, 0.68f);
++                return;
++            }
++            if (motion == Motion.PILL_SHRINK) {
++                animateTo(newTarget, 0.38f, 0.82f);
++                return;
++            }
++        }
++        animateTo(newTarget, motion.response, dev.android.dynamicisland.settings.Jelly.damping(motion.damping));
+     }
+ 
+     /** Adds speed (value units per second) to give the spring a kick, e.g. for a bounce. */
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/source/EventSource.java b/app/src/main/java/dev/android/dynamicisland/island/source/EventSource.java
+index ee21f1a..167a09d 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/source/EventSource.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/source/EventSource.java
+@@ -160,6 +160,7 @@ public final class EventSource {
+         } catch (Throwable t) {
+             XLog.e("toggle baseline failed", t);
+         }
++        watchSwitches();
+         register("dnd", new IntentFilter(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED), null, Context.RECEIVER_NOT_EXPORTED, i -> {
+             NotificationManager nm = ctx.getSystemService(NotificationManager.class);
+             onToggle("dnd", nm != null && nm.getCurrentInterruptionFilter() > NotificationManager.INTERRUPTION_FILTER_ALL);
+@@ -227,6 +228,81 @@ public final class EventSource {
+         }
+     }
+ 
++    private final java.util.Set<String> seenPayments = new java.util.HashSet<>();
++
++    private void showPayment() {
++        IslandItem it = base("event:pay");
++        it.title = "Оплата";
++        it.icon = GlyphIcon.of(GlyphIcon.Kind.PAY);
++        it.accent = GREEN;
++        it.trailing = IslandItem.Trailing.TEXT;
++        it.trailingText = "Готово";
++        it.compactLabel = "Оплата";
++        it.subtitle = null;
++        show(it, 3500);
++    }
++
++    /** A fresh wallet or bank notification about a payment starts the payment animation. */
++    public void notePayments(java.util.Collection<android.service.notification.StatusBarNotification> all) {
++        if (!dev.android.dynamicisland.settings.Jelly.pay()) return;
++        long now = System.currentTimeMillis();
++        for (android.service.notification.StatusBarNotification sbn : all) {
++            if (sbn == null || now - sbn.getPostTime() > 10000) continue;
++            String pkg = sbn.getPackageName();
++            boolean wallet = pkg.equals("com.google.android.apps.walletnfcrel") || pkg.equals("com.samsung.android.spay");
++            CharSequence title = sbn.getNotification().extras.getCharSequence("android.title");
++            CharSequence text = sbn.getNotification().extras.getCharSequence("android.text");
++            String words = (title + " " + text).toLowerCase(java.util.Locale.ROOT);
++            boolean paid = words.contains("оплата") || words.contains("покупка") || words.contains("payment")
++                    || words.contains("purchase") || words.contains("გადახდა");
++            if ((wallet || paid) && seenPayments.add(sbn.getKey() + sbn.getPostTime())) showPayment();
++        }
++    }
++
++    private void watchSwitches() {
++        dev.android.dynamicisland.settings.Jelly.onPayTest = () -> new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(this::showPayment, 1500);
++        register("jelly_wifi", new IntentFilter("android.net.wifi.WIFI_STATE_CHANGED"), null, Context.RECEIVER_NOT_EXPORTED, i -> {
++            int state = i.getIntExtra("wifi_state", -1);
++            if (state == 3 || state == 1) announce("wifi", state == 3, "Wi-Fi", GlyphIcon.Kind.WIFI, BLUE);
++        });
++        register("jelly_bt", new IntentFilter("android.bluetooth.adapter.action.STATE_CHANGED"), null, Context.RECEIVER_EXPORTED, i -> {
++            int state = i.getIntExtra("android.bluetooth.adapter.extra.STATE", -1);
++            if (state == 12 || state == 10) announce("bluetooth", state == 12, "Bluetooth", GlyphIcon.Kind.BLUETOOTH, BLUE);
++        });
++        register("jelly_location", new IntentFilter("android.location.MODE_CHANGED"), null, Context.RECEIVER_NOT_EXPORTED, i -> {
++            android.location.LocationManager lm = ctx.getSystemService(android.location.LocationManager.class);
++            announce("location", lm != null && lm.isLocationEnabled(), "Геолокация", GlyphIcon.Kind.LOCATION, BLUE);
++        });
++        try {
++            android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
++            toggleState.put("data", Settings.Global.getInt(ctx.getContentResolver(), "mobile_data", 0) != 0);
++            ctx.getContentResolver().registerContentObserver(Settings.Global.getUriFor("mobile_data"), false,
++                    new android.database.ContentObserver(handler) {
++                        @Override public void onChange(boolean self) {
++                            announce("data", Settings.Global.getInt(ctx.getContentResolver(), "mobile_data", 0) != 0,
++                                    "Мобильные данные", GlyphIcon.Kind.DATA, GREEN);
++                        }
++                    });
++        } catch (Throwable t) {
++            XLog.e("mobile data is not watched", t);
++        }
++    }
++
++    /** Like onToggle, for the switches added by the mod. A first report only records the state. */
++    private void announce(String name, boolean on, String label, GlyphIcon.Kind icon, int color) {
++        Boolean before = toggleState.put(name, on);
++        if (before == null || before == on || baseline || !ModuleSettings.eventToggles()) return;
++        IslandItem it = base("event:toggle:" + name);
++        it.title = label;
++        it.icon = GlyphIcon.of(icon);
++        it.accent = on ? color : GREY;
++        it.trailing = IslandItem.Trailing.TEXT;
++        it.trailingText = on ? "Вкл" : "Выкл";
++        it.compactLabel = label;
++        it.subtitle = null;
++        show(it, TOGGLE_MS);
++    }
++
+     /** Shows "<setting> on/off" for a quick-setting style switch, only when its state really changed. */
+     void onToggle(String name, boolean on) {
+         Boolean before = toggleState.put(name, on);
+@@ -503,7 +579,7 @@ public final class EventSource {
+             case AudioManager.RINGER_MODE_SILENT:
+                 it.title = IslandText.get(ctx, "island_silent");
+                 it.icon = GlyphIcon.of(GlyphIcon.Kind.BELL_OFF);
+-                it.accent = ORANGE;
++                it.accent = dev.android.dynamicisland.settings.Jelly.appleIcons() ? 0xFFFF453A : ORANGE;
+                 break;
+             case AudioManager.RINGER_MODE_VIBRATE:
+                 it.title = IslandText.get(ctx, "island_vibrate");
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/Director.java b/app/src/main/java/dev/android/dynamicisland/island/view/Director.java
+index f31b123..d0f1258 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/Director.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/Director.java
+@@ -421,15 +421,20 @@ final class Director {
+                 }
+             }
+         }
+-        sp.width.animateTo(m.restWidth(), Motion.PILL_GATHER);
+-        sp.height.animateTo(Math.min(m.restWidth(), m.pillH), Motion.PILL_GATHER);
+-        if (!wasExpanded && scene.mainIn != null) {
++        boolean keep = !legacy() && dev.android.dynamicisland.settings.Jelly.keepPill() && scene.mainIn != null;
++        if (keep) {
++            view.removeCallbacks(fadePillBlob);
++            view.scheduleFrame();
++        }
++        if (!keep) sp.width.animateTo(m.restWidth(), Motion.PILL_GATHER);
++        if (!keep) sp.height.animateTo(Math.min(m.restWidth(), m.pillH), Motion.PILL_GATHER);
++        if (!keep && !wasExpanded && scene.mainIn != null) {
+             scene.mainOut = scene.mainIn.toOutgoing(IslandView.now(), 0).handoff(scene.contentHandoff);
+         }
+-        sp.split.animateTo(0.0f, Motion.BUBBLE_MERGE);
++        if (!keep) sp.split.animateTo(0.0f, Motion.BUBBLE_MERGE);
+         sp.offsetX.animateTo(0.0f);
+         view.removeCallbacks(fadePillBlob);
+-        view.postDelayed(fadePillBlob, Spring.paced(FADE_PILL_BLOB_DELAY_MS));
++        if (!keep) view.postDelayed(fadePillBlob, Spring.paced(FADE_PILL_BLOB_DELAY_MS));
+         scheduleAutoCollapse(autoCollapseMs > 0 ? autoCollapseMs : ModuleSettings.autoCollapseMs());
+         host.onWindowHeightNeeded(expandedWindowHeight());
+         view.scheduleFrame();
+@@ -684,8 +689,13 @@ final class Director {
+         }
+         scene.mode = Mode.COMPACT;
+         collapseCards(true);
+-        replaceMain(new CompactContent(view, scene.primary), true, 0, 0);
+-        scene.mainIn = Layer.incoming(scene.mainIn.content, IslandView.now(), 0).handoff(scene.contentHandoff);
++        if (!legacy() && dev.android.dynamicisland.settings.Jelly.keepPill()) {
++            // it never left, so there is nothing to fade in: only the content is brought up to date
++            scene.mainIn = Layer.shown(new CompactContent(view, scene.primary));
++        } else {
++            replaceMain(new CompactContent(view, scene.primary), true, 0, 0);
++            scene.mainIn = Layer.incoming(scene.mainIn.content, IslandView.now(), 0).handoff(scene.contentHandoff);
++        }
+         regrowPill(false);
+         view.scheduleFrame();
+         host.onExpandedChanged(false);
+@@ -718,6 +728,7 @@ final class Director {
+         if (scene.mode != Mode.EXPANDED) {
+             return;
+         }
++        if (!legacy() && dev.android.dynamicisland.settings.Jelly.keepPill()) return;
+         sp.pillBlob.animateTo(0.0f, 0.22f, 1.0f);
+         view.scheduleFrame();
+     }
+@@ -743,7 +754,11 @@ final class Director {
+             }
+             if (c == null || c.leaving) {
+                 c = new Card(it, body);
+-                if (created == 0 && pill.width() > m.pillH) {
++                if (!legacy() && dev.android.dynamicisland.settings.Jelly.keepPill()) {
++                    c.cy.snapTo(y + body.h / 2.0f - m.dp(10));
++                    c.w.snapTo(w * 0.9f);
++                    c.h.snapTo(body.h * 0.9f);
++                } else if (created == 0 && pill.width() > m.pillH) {
+                     // the first card is the pill itself pouring out, so the shapes morph instead of popping
+                     c.cy.snapTo(m.cy);
+                     c.w.snapTo(pill.width());
+@@ -753,7 +768,7 @@ final class Director {
+                     c.w.snapTo(m.pillH * 1.8f);
+                     c.h.snapTo(m.pillH * 0.8f);
+                 }
+-                c.startAt = (created * Spring.paced(CARD_STAGGER_MS)) + t;
++                c.startAt = (!legacy() && dev.android.dynamicisland.settings.Jelly.keepPill() ? 0 : created * Spring.paced(CARD_STAGGER_MS)) + t;
+                 c.contentStart = c.startAt + Spring.paced(CARD_CONTENT_DELAY_MS);
+                 created++;
+             } else {
+@@ -821,7 +836,11 @@ final class Director {
+         c.leaveFromW = c.w.value();
+         c.launched = false;
+         c.targetCy = m.cy;
+-        if (!legacy() && scene.mode == Mode.COMPACT && scene.mainIn != null) {
++        if (!legacy() && dev.android.dynamicisland.settings.Jelly.keepPill()) {
++            c.targetCy = c.cy.value() - m.dp(14);
++            c.targetW = c.w.value() * 0.88f;
++            c.targetH = c.h.value() * 0.88f;
++        } else if (!legacy() && scene.mode == Mode.COMPACT && scene.mainIn != null) {
+             // closing the stack: the card folds into the shape the pill is growing back to, so nothing pops when it ends
+             c.targetW = Math.max(m.pillH, scene.pillWidthFor(scene.mainIn.content));
+             c.targetH = m.pillH;
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/Footprint.java b/app/src/main/java/dev/android/dynamicisland/island/view/Footprint.java
+index 48fcf88..bd5d195 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/Footprint.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/Footprint.java
+@@ -82,6 +82,12 @@ final class Footprint {
+             out.set(0, 0, m.screenW, Math.max(view.getHeight(), m.screenW * 3));
+             return;
+         }
++        if (scene.iMode != null && scene.mode == Mode.COMPACT) {
++            RectF drop = new RectF();
++            scene.iMode.leftBounds(drop);
++            if (!drop.isEmpty()) add(out, drop, pad);
++        }
++        if (scene.mode == Mode.COMPACT && !scene.leftDrop.isEmpty()) add(out, scene.leftDrop, pad);
+         shapes.paintedMain(pill);
+         if (scene.mode == Mode.COMPACT || pill.width() > m.dp(40.0f)) {
+             add(out, moved(pill), pad);
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/IMode.java b/app/src/main/java/dev/android/dynamicisland/island/view/IMode.java
+index ec1c663..087ddf2 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/IMode.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/IMode.java
+@@ -308,6 +308,14 @@ final class IMode {
+         rowCount=row.size();
+         scene.springs.split.snapTo(row.size()>1 ? 1 : 0);
+         RectF frameMain=new RectF(),bubble=new RectF();rowFrame(row,frameMain,bubble);
++        RectF leftDrop=new RectF();
++        if(row.size()>2) {
++            float diameter=m.bubbleR*2;
++            float width=Math.max(m.pillH*2.5f,frameMain.width()-diameter-m.bubbleGap);
++            frameMain.set(m.cx-width/2,frameMain.top,m.cx+width/2,frameMain.bottom);
++            bubble.offsetTo(frameMain.right+m.bubbleGap,bubble.top);
++            leftDrop.set(bubble);leftDrop.offsetTo(frameMain.left-m.bubbleGap-diameter,bubble.top);
++        }
+         for(Node n:nodes.values()) {
+             n.slot=-1;
+             n.target.set(bubble);
+@@ -317,6 +325,7 @@ final class IMode {
+             main.target.set(frameMain);
+         }
+         if(row.size()>1) row.get(1).slot=1;
++        if(row.size()>2) { row.get(2).slot=2; row.get(2).target.set(leftDrop); }
+         visible.clear();
+         for(Node n:nodes.values()) {
+             if(n.slot>=0 && !n.removed && !gestureHidden) visible.add(n.item);
+@@ -481,7 +490,7 @@ final class IMode {
+                 && nodes.containsKey(page.anchor) && !nodes.get(page.anchor).removed) rowAnchor=page.anchor;
+         layout();
+         for(Node node:nodes.values()) {
+-            RectF r=node.slot==0 ? page.main : page.bubble;
++            RectF r=node.slot==0 ? page.main : node.slot==2 ? node.target : page.bubble;
+             boolean represented=!r.isEmpty();if(!represented) r=node.target;
+             node.x.snapTo(r.centerX());node.y.snapTo(r.centerY());node.w.snapTo(r.width());node.h.snapTo(r.height());
+             float visible=node.slot>=0 && !node.removed && !gestureHidden ? 1 : 0;
+@@ -563,10 +572,10 @@ final class IMode {
+         float width=m.cardWidth();
+         c.targetW=width; c.targetH=c.body.h; c.targetCy=m.stackTop()+c.body.h/2;
+         c.cx.animateTo(m.centredLeft(width)+width/2,.36f,.90f);
+-        c.cy.animateTo(c.targetCy,.42f,.88f);
+-        c.w.animateTo(width,.42f,.90f);
++        c.cy.animateTo(c.targetCy,.42f,.88f*dev.android.dynamicisland.settings.Jelly.imotion());
++        c.w.animateTo(width,.42f,.90f*dev.android.dynamicisland.settings.Jelly.imotion());
+         // The reference's height settles with a small rebound while its width barely overshoots.
+-        c.h.animateTo(c.targetH,.39f,.76f);
++        c.h.animateTo(c.targetH,.39f,.76f*dev.android.dynamicisland.settings.Jelly.imotion());
+     }
+     private final RectF compactTarget=new RectF();
+     /**
+@@ -827,6 +836,11 @@ final class IMode {
+         }
+         return null;
+     }
++    void leftBounds(RectF out) {
++        out.setEmpty();
++        if(compactPage!=null) return;
++        for(Node n:nodes.values()) if(n.slot==2) { n.bounds(out); shadeBounds(out,out); return; }
++    }
+     void mainBounds(RectF out) {
+         if(compactPage!=null) { out.set(compactPage.main);return; }
+         for(Node n:nodes.values()) if(n.slot==0) { n.bounds(out); return; }
+@@ -846,6 +860,7 @@ final class IMode {
+         float cx=m.cx+(from.centerX()-m.cx)*gate;
+         float cy=m.cy+(from.centerY()-m.cy)*gate;
+         out.set(cx-width/2,cy-height/2,cx+width/2,cy+height/2);
++        out.top=Math.max(out.top,Math.min(m.dp(3),out.bottom));
+     }
+     private boolean ownsSurface(String key) {
+         Card card=scene.findCard(key);
+@@ -858,11 +873,11 @@ final class IMode {
+         shadeBounds(rect,rect);
+         float radius=rect.height()/2;
+         paint.setStyle(Paint.Style.FILL); paint.setColor(Colors.BLACK);
+-        canvas.drawRoundRect(rect,radius,radius,paint);
++        dev.android.dynamicisland.settings.Jelly.round(canvas,rect,radius,radius,paint);
+         if(scene.pillOutlineOpacity()>.01f) {
+             paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(m.outlineW);
+             paint.setColor(Colors.withAlpha(Colors.PILL_OUTLINE,scene.pillOutlineOpacity()));
+-            canvas.drawRoundRect(rect,radius,radius,paint);
++            dev.android.dynamicisland.settings.Jelly.round(canvas,rect,radius,radius,paint);
+             paint.setStyle(Paint.Style.FILL);
+         }
+     }
+@@ -892,11 +907,13 @@ final class IMode {
+             if(alpha<.003f || ownsSurface(n.item.key)) continue;
+             n.bounds(rect);
+             shadeBounds(rect,rect);
++            float wave=dev.android.dynamicisland.settings.Jelly.wave();
++            rect.inset(-m.dp(2)*wave,0);
+             view.drawCompactGlow(canvas,rect,alpha*contentAlpha);
+             int save=canvas.saveLayerAlpha(rect.left-m.dp(2),rect.top-m.dp(2),rect.right+m.dp(2),rect.bottom+m.dp(2),Math.round(alpha*255));
+             float radius=rect.height()/2;
+             paint.setStyle(Paint.Style.FILL); paint.setColor(Colors.BLACK);
+-            canvas.drawRoundRect(rect,radius,radius,paint);
++            dev.android.dynamicisland.settings.Jelly.round(canvas,rect,radius,radius,paint);
+             if(scene.pillOutlineOpacity()>.01f) {
+                 int strokeSave=canvas.save();
+                 if(gate<.999f) {
+@@ -910,7 +927,7 @@ final class IMode {
+                 }
+                 paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(m.outlineW);
+                 paint.setColor(Colors.withAlpha(Colors.PILL_OUTLINE,scene.pillOutlineOpacity()));
+-                canvas.drawRoundRect(rect,radius,radius,paint);paint.setStyle(Paint.Style.FILL);
++                dev.android.dynamicisland.settings.Jelly.round(canvas,rect,radius,radius,paint);paint.setStyle(Paint.Style.FILL);
+                 canvas.restoreToCount(strokeSave);
+             }
+             clip.reset();clip.addRoundRect(rect,radius,radius,Path.Direction.CW);canvas.clipPath(clip);
+@@ -924,9 +941,13 @@ final class IMode {
+             Canvas content=n.blur.begin(canvas,rect,blur,m.dp(ContentBlur.RADIUS_DP));
+             try { drawCompact(content,n,rect,role,contentAlpha); }
+             finally { n.blur.end(canvas,content); }
+-            if(n.slot==1 && rowCount>2 && contentAlpha>.01f) drawOverflow(canvas,rect,rowCount-2,contentAlpha);
++            if(n.slot==1 && rowCount>3 && contentAlpha>.01f) drawOverflow(canvas,rect,rowCount-3,contentAlpha);
+             canvas.restoreToCount(save);
+         }
++        if(scene.cards.isEmpty() && scene.mode==Mode.COMPACT) {
++            mainBounds(rect);shadeBounds(rect,rect);
++            dev.android.dynamicisland.settings.Jelly.drawEyes(canvas,rect,m.holeD,m.dp(1),paint);
++        }
+     }
+     private void drawCompactPage(Canvas canvas) {
+         CompactPage page=compactPage;
+@@ -939,7 +960,7 @@ final class IMode {
+         RectF bounds=new RectF();shadeBounds(frame,bounds);
+         view.drawCompactGlow(canvas,bounds,contentAlpha);
+         float radius=bounds.height()/2;
+-        paint.setStyle(Paint.Style.FILL);paint.setColor(Colors.BLACK);canvas.drawRoundRect(bounds,radius,radius,paint);
++        paint.setStyle(Paint.Style.FILL);paint.setColor(Colors.BLACK);dev.android.dynamicisland.settings.Jelly.round(canvas,bounds,radius,radius,paint);
+         if(scene.pillOutlineOpacity()>.01f) {
+             int strokeSave=canvas.save();
+             if(gate<.999f) {
+@@ -951,7 +972,7 @@ final class IMode {
+             }
+             paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(m.outlineW);
+             paint.setColor(Colors.withAlpha(Colors.PILL_OUTLINE,scene.pillOutlineOpacity()));
+-            canvas.drawRoundRect(bounds,radius,radius,paint);paint.setStyle(Paint.Style.FILL);
++            dev.android.dynamicisland.settings.Jelly.round(canvas,bounds,radius,radius,paint);paint.setStyle(Paint.Style.FILL);
+             canvas.restoreToCount(strokeSave);
+         }
+         int save=canvas.save();clip.reset();clip.addRoundRect(bounds,radius,radius,Path.Direction.CW);canvas.clipPath(clip);
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/IslandView.java b/app/src/main/java/dev/android/dynamicisland/island/view/IslandView.java
+index 50f6f8d..76e93e0 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/IslandView.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/IslandView.java
+@@ -1031,7 +1031,7 @@ public final class IslandView extends View implements Choreographer.FrameCallbac
+         if (on == frameRateBoosted) return;
+         frameRateBoosted = on;
+         try {
+-            setRequestedFrameRate(on ? REQUESTED_FRAME_RATE_CATEGORY_HIGH : REQUESTED_FRAME_RATE_CATEGORY_DEFAULT);
++            setRequestedFrameRate(on ? 120f : REQUESTED_FRAME_RATE_CATEGORY_DEFAULT);
+         } catch (Throwable t) {
+             XLog.once("IslandView.frameRate", t);
+         }
+@@ -1083,6 +1083,8 @@ public final class IslandView extends View implements Choreographer.FrameCallbac
+         active |= scene.mainIn != null && !scene.mainIn.settled(t);
+         active |= scene.bubbleIn != null && !scene.bubbleIn.settled(t);
+         active |= hasContinuousMotion(dt);
++        active |= leftSpring.step(dt);
++        active |= (dev.android.dynamicisland.settings.Jelly.idle() || dev.android.dynamicisland.settings.Jelly.eyes()) && !scene.sleeping && !isFullyHidden();
+         if (scene.sleeping && isFullyHidden()) director.finishSleeping();
+         stackPainter.placeBlurs();
+         remote.sync();
+@@ -1246,6 +1248,52 @@ public final class IslandView extends View implements Choreographer.FrameCallbac
+         notifyHost();
+     }
+ 
++    private final dev.android.dynamicisland.island.graphics.Spring leftSpring =
++            new dev.android.dynamicisland.island.graphics.Spring(0f, 0.5f, 0.58f).setValueThreshold(0.002f);
++    private BubbleContent leftContent;
++    private String bumpedKey;
++
++    /** Classic mode: a third activity splits out to the left of the pill like a drop of water. */
++    private void drawLeftDrop(Canvas canvas, RectF pill) {
++        scene.leftDrop.setEmpty();
++        if (scene.iMode != null) return;
++        String key = scene.primary == null ? null : scene.primary.key;
++        if (key != null && !key.equals(bumpedKey) && scene.mode == Mode.COMPACT) {
++            // a new activity in the pill makes the whole body wobble once
++            if (bumpedKey != null) { springs.width.impulse(metrics.dp(320)); scheduleFrame(); }
++            bumpedKey = key;
++        }
++        IslandItem third = null;
++        if ((scene.mode == Mode.COMPACT || dev.android.dynamicisland.settings.Jelly.keepPill()) && scene.mode != Mode.HIDDEN && scene.primary != null && scene.secondary != null) {
++            for (IslandItem item : scene.items) {
++                if (!item.key.equals(scene.primary.key) && !item.key.equals(scene.secondary.key)) { third = item; break; }
++            }
++        }
++        float want = third != null ? 1f : 0f;
++        if (leftSpring.target() != want) { leftSpring.animateTo(want); scheduleFrame(); }
++        if (third != null) leftContent = new BubbleContent(this, third);
++        float p = leftSpring.value();
++        if (leftContent == null || p < 0.02f || scene.mode == Mode.HIDDEN || scene.mode != Mode.COMPACT && !dev.android.dynamicisland.settings.Jelly.keepPill()) return;
++        float radius = metrics.bubbleR * Math.min(1f, 0.4f + 0.6f * p);
++        float cy = pill.centerY();
++        float from = pill.left + pill.height() / 2f;
++        float to = pill.left - metrics.dp(6) - metrics.bubbleR;
++        float cx = from + (to - from) * p;
++        android.graphics.Paint black = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
++        black.setColor(0xFF000000);
++        float neck = radius * Math.max(0f, 1f - p / 0.85f);
++        if (neck > 0f) canvas.drawRect(cx, cy - neck, from, cy + neck, black);
++        canvas.drawCircle(cx, cy, radius, black);
++        RectF drop = new RectF(cx - radius, cy - radius, cx + radius, cy + radius);
++        leftContent.draw(canvas, drop, Math.max(0f, Math.min(1f, (p - 0.5f) * 2f)), 1000L);
++        if (third != null) scene.leftDrop.set(drop);
++    }
++
++    public void jellyRetarget() {
++        director.regrowPillNow();
++        scheduleFrame();
++    }
++
+     void drawCompactGlow(Canvas canvas,RectF bounds,float alpha) {
+         pillPainter.drawCompactGlow(canvas,bounds,alpha);
+     }
+@@ -1302,6 +1350,7 @@ public final class IslandView extends View implements Choreographer.FrameCallbac
+         if (moved != null) canvas.concat(moved);
+         canvas.scale(scale, scale, pillRect.centerX(), metrics.cy);
+         pillPainter.draw(canvas, pillRect, now());
++        drawLeftDrop(canvas, pillRect);
+         canvas.restoreToCount(pillSave);
+         canvas.restoreToCount(save);
+     }
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/Metrics.java b/app/src/main/java/dev/android/dynamicisland/island/view/Metrics.java
+index 9f2d941..386c1fc 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/Metrics.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/Metrics.java
+@@ -151,7 +151,7 @@ final class Metrics {
+ 
+     /** Top edge of the first card. */
+     float stackTop() {
+-        return cy + (pillH / 2.0f) + dp(8.0f);
++        return cy + (pillH / 2.0f) + dp(8.0f + dev.android.dynamicisland.settings.Jelly.cardY());
+     }
+ 
+     /** Window height that fits the compact pill with some room below it for its shadow and bounce. */
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/Paints.java b/app/src/main/java/dev/android/dynamicisland/island/view/Paints.java
+index 4e78031..6bba692 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/Paints.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/Paints.java
+@@ -101,11 +101,11 @@ final class Paints {
+         Typeface regular = Fonts.of(400);
+         Typeface semibold = Fonts.of(600);
+         Typeface medium = Fonts.of(500);
+-        trail.setTypeface(semibold);
++        trail.setTypeface(dev.android.dynamicisland.settings.Jelly.digits(semibold));
+         small.setTypeface(medium);
+         title.setTypeface(Fonts.of(700));
+         body.setTypeface(regular);
+-        bigTime.setTypeface(semibold);
++        bigTime.setTypeface(dev.android.dynamicisland.settings.Jelly.digits(semibold));
+         button.setTypeface(medium);
+         if (mediaTitle != null) {
+             mediaTitle.setTypeface(semibold);
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/PillPainter.java b/app/src/main/java/dev/android/dynamicisland/island/view/PillPainter.java
+index 18120af..b873ec0 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/PillPainter.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/PillPainter.java
+@@ -117,7 +117,7 @@ final class PillPainter {
+         }
+ 
+         // A returning compact body stays opaque; pillBlob only gates its content until the fold finishes.
+-        float bodyAlpha = scene.mode == Mode.COMPACT ? 1.0f : clamp01(sp.pillBlob.value());
++        float bodyAlpha = scene.mode == Mode.COMPACT || scene.mode == Mode.EXPANDED && !legacyMerge() && dev.android.dynamicisland.settings.Jelly.keepPill() ? 1.0f : clamp01(sp.pillBlob.value());
+         if (ModuleSettings.ambientGlow() && bodyAlpha > IslandView.MIN_VISIBLE_ALPHA) {
+             int save = canvas.save();
+             glowCutout.reset();
+@@ -145,7 +145,7 @@ final class PillPainter {
+         if (notch) {
+             canvas.drawPath(notchBody, paints.shape);
+         } else if (pillVisible) {
+-            canvas.drawRoundRect(pill, r, r, paints.shape);
++            dev.android.dynamicisland.settings.Jelly.round(canvas,pill,r,r,paints.shape);
+         }
+         paints.shape.setColor(Colors.BLACK);
+         if (cardBridge != null) {
+@@ -194,7 +194,7 @@ final class PillPainter {
+             glowPresence.set(0, now - 1200); glowAlpha = 0; lastGlowSession = null;
+             return false;
+         }
+-        if (scene.mode != Mode.COMPACT && sp.pillBlob.value() <= IslandView.MIN_VISIBLE_ALPHA) return false;
++        if (scene.mode != Mode.COMPACT && !(scene.mode == Mode.EXPANDED && !legacyMerge() && dev.android.dynamicisland.settings.Jelly.keepPill()) && sp.pillBlob.value() <= IslandView.MIN_VISIBLE_ALPHA) return false;
+         // the empty pill that stays on screen has nothing to glow about
+         if (scene.restingShown() && Math.abs(sp.width.value() - m.idleWidth()) < m.dp(1.0f)) return false;
+         IslandItem music = scene.musicForGlow();
+@@ -233,7 +233,7 @@ final class PillPainter {
+                 NotchShape.body(notchRim, outlineRect, r + m.outlineW, m.dp(NOTCH_OVERREACH_DP));
+                 canvas.drawPath(notchRim, paint);
+             } else {
+-                canvas.drawRoundRect(outlineRect, r + m.outlineW, r + m.outlineW, paint);
++                dev.android.dynamicisland.settings.Jelly.round(canvas,outlineRect,r + m.outlineW,r + m.outlineW,paint);
+             }
+         }
+         if (hasBubble) {
+@@ -257,11 +257,11 @@ final class PillPainter {
+         clip.reset();
+         clip.addRoundRect(pill, r, r, Path.Direction.CW);
+         canvas.clipPath(clip);
+-        if (scene.mainOut != null) {
++        if (scene.mainOut != null && !(scene.mode == Mode.EXPANDED && !legacyMerge() && dev.android.dynamicisland.settings.Jelly.keepPill())) {
+             drawLayer(canvas, scene.mainOut, pill, t, extraAlpha);
+         }
+-        if (scene.mainIn != null && scene.mode != Mode.EXPANDED) {
+-            drawLayer(canvas, scene.mainIn, pill, t, extraAlpha);
++        if (scene.mainIn != null && (scene.mode != Mode.EXPANDED || !legacyMerge() && dev.android.dynamicisland.settings.Jelly.keepPill())) {
++            drawLayer(canvas, scene.mode == Mode.EXPANDED && !legacyMerge() && dev.android.dynamicisland.settings.Jelly.keepPill() ? Layer.shown(scene.mainIn.content) : scene.mainIn, pill, t, extraAlpha);
+         }
+         canvas.restoreToCount(save);
+     }
+@@ -273,11 +273,12 @@ final class PillPainter {
+ 
+     private void drawLayer(Canvas canvas, Layer layer, RectF shape, long t, float extraAlpha) {
+         // the content goes with the pill's body: a pill that is out of sight (the cards are folding back into it) shows nothing
+-        float alpha = layer.alpha(t) * (layer.handoff != null ? 1 : clamp01(sp.pillBlob.value())) * extraAlpha;
++        float alpha = layer.alpha(t) * (layer.handoff != null || scene.mode == Mode.EXPANDED && !legacyMerge() && dev.android.dynamicisland.settings.Jelly.keepPill() ? 1 : clamp01(sp.pillBlob.value())) * extraAlpha;
+         if (alpha <= IslandView.MIN_VISIBLE_ALPHA) {
+             return;
+         }
+         float scale = layer.scale(t);
++        if (dev.android.dynamicisland.settings.Jelly.appleMotion()) scale *= 0.88f + 0.12f * Math.min(1f, alpha);
+         int save = canvas.save();
+         canvas.translate(layer.offset(t) * m.dp(LAYER_SLIDE_DP), 0.0f);
+         canvas.scale(scale, scale, shape.centerX(), shape.centerY());
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/Scene.java b/app/src/main/java/dev/android/dynamicisland/island/view/Scene.java
+index 811019a..9c24de3 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/Scene.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/Scene.java
+@@ -23,6 +23,8 @@ final class Scene {
+     final List<IslandItem> minimized = new ArrayList<>();
+     IslandItem primary;
+     IslandItem secondary;
++    /** Where the third activity sits, left of the pill; empty when there is none. */
++    final android.graphics.RectF leftDrop = new android.graphics.RectF();
+     IslandItem glowSession;
+     boolean explicitGlowSession;
+     Layer mainIn;
+@@ -146,11 +148,18 @@ final class Scene {
+         if (content.item != null && content.item.fullWidth) {
+             return width; // a full-width popup is not the width other pills are kept at afterwards
+         }
++        if (dev.android.dynamicisland.settings.Jelly.shadeOpen) {
++            return Math.min(width, content.owner.bubbleR * 6.4f);
++        }
++        if (content.item != null && (content.item.key.startsWith("event:ringer") || content.item.key.startsWith("event:pay"))) {
++            return Math.max(width, content.owner.dp(250));
++        }
++        float room = iMode == null && items.size() > 2 ? content.owner.bubbleR * 2.0f + content.owner.dp(6 + dev.android.dynamicisland.settings.Jelly.shrink()) : 0.0f;
+         if (!ModuleSettings.keepPillWidth()) {
+             keptWidth = 0.0f;
+-            return width;
++            return Math.max(content.owner.bubbleR * 4.0f, width - room);
+         }
+         keptWidth = Math.max(keptWidth, width);
+-        return keptWidth;
++        return Math.max(content.owner.bubbleR * 4.0f, keptWidth - room);
+     }
+ }
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/Shapes.java b/app/src/main/java/dev/android/dynamicisland/island/view/Shapes.java
+index 5d012cf..0dca446 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/Shapes.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/Shapes.java
+@@ -10,13 +10,13 @@ import android.graphics.RectF;
+  */
+ final class Shapes {
+     /** How much a fast change of width flattens the pill (and of height narrows it). */
+-    private static final float PILL_SQUASH = 0.22f;
+-    private static final float PILL_STRETCH = 0.13f;
++    private static final float PILL_SQUASH = 0.12f;
++    private static final float PILL_STRETCH = 0.06f;
+     /** Speeds (dp per second) at which the squash and stretch reach their full amount. */
+     private static final float PILL_SQUASH_SPEED_DP = 900.0f;
+     private static final float PILL_STRETCH_SPEED_DP = 400.0f;
+     /** A card that grows in height fast narrows by this fraction (and widens a little when it bounces back). */
+-    private static final float CARD_SQUASH = 0.1f;
++    private static final float CARD_SQUASH = 0.05f;
+     private static final float CARD_SQUASH_SPEED_DP = 1200.0f;
+     /** Keep the small shade-return overshoot in geometry, independently of opacity's 0..1 range. */
+     private static final float MAX_SHADE_GATE = 1.08f;
+@@ -41,14 +41,16 @@ final class Shapes {
+         if (scene.iMode != null) { scene.iMode.mainBounds(out); return; }
+         float w = Math.max(0.0f, sp.width.value());
+         float h = Math.max(0.0f, sp.height.value());
+-        float squash = PILL_SQUASH * clampUnit(sp.width.velocity() / m.dp(PILL_SQUASH_SPEED_DP));
+-        float stretch = PILL_STRETCH * clampUnit(sp.height.velocity() / m.dp(PILL_STRETCH_SPEED_DP));
++        float squash = dev.android.dynamicisland.settings.Jelly.squash() * PILL_SQUASH * clampUnit(sp.width.velocity() / m.dp(PILL_SQUASH_SPEED_DP));
++        float stretch = dev.android.dynamicisland.settings.Jelly.squash() * PILL_STRETCH * clampUnit(sp.height.velocity() / m.dp(PILL_STRETCH_SPEED_DP));
+         h *= 1.0f - squash;
+         w *= 1.0f - stretch;
++        float wave = dev.android.dynamicisland.settings.Jelly.wave();
++        w *= 1.0f + 0.025f * wave;
+         h = Math.min(h, w);
+         float left = (m.cx - (w / 2.0f)) + sp.offsetX.value();
+         float top = m.cy - (h / 2.0f);
+-        out.set(left, top, left + w, top + h);
++        out.set(left, Math.max(top, Math.min(m.dp(3), top + h)), left + w, top + h);
+     }
+ 
+     /** The on-screen pill after the shade transition, shared by painting and touch bounds. */
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/StackPainter.java b/app/src/main/java/dev/android/dynamicisland/island/view/StackPainter.java
+index 73a85d0..86fb14d 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/StackPainter.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/StackPainter.java
+@@ -81,6 +81,7 @@ final class StackPainter {
+ 
+     /** Fade of a card's content: in once the card is nearly open, out quickly when it leaves. */
+     static float contentAlpha(Card c, long t, float opening) {
++        if (!c.iMode && !ModuleSettings.legacyAnimation() && dev.android.dynamicisland.settings.Jelly.keepPill()) return 1.0f;
+         if (c.handoff != null) return clamp01(c.handoff.expanded(t) * c.handoffScale);
+         if (c.leaving) {
+             if (ModuleSettings.legacyAnimation()) {
+@@ -99,6 +100,7 @@ final class StackPainter {
+ 
+     /** Internal material transition, independent of the card surface and its native backdrop. */
+     static float contentBlurAmount(Card card, long time, float opening) {
++        if (!card.iMode && !ModuleSettings.legacyAnimation() && dev.android.dynamicisland.settings.Jelly.keepPill()) return 0.0f;
+         if(card.iMode && card.handoff!=null)
+             return Math.max(card.iModePaging ? clamp01(Math.abs(card.dx.value())/Math.max(1,card.body.w))*.6f : 0,Math.max(IMode.motionBlur(card,card.body.density()*1000),
+                     (float)Math.min(1,1.2*Math.sqrt(Math.max(0,1-contentAlpha(card,time,opening))))));
+@@ -247,6 +249,14 @@ final class StackPainter {
+         int save=canvas.save();
+         if(c.iMode && c.iModeOpacity.value()<.995f)
+             canvas.saveLayerAlpha(r,Math.round(255*clamp01(c.iModeOpacity.value())));
++        if (!c.iMode && !ModuleSettings.legacyAnimation() && dev.android.dynamicisland.settings.Jelly.keepPill()) {
++            float shown = c.leaving ? 1.0f - clamp01((t - c.leaveAt) / 130.0f) : clamp01((t - c.startAt) / 90.0f);
++            if (shown <= 0.01f) {
++                canvas.restoreToCount(save);
++                return;
++            }
++            if (shown < 0.99f) canvas.saveLayerAlpha(r, Math.round(255 * shown));
++        }
+         try { drawCardSurface(canvas,c,r,t,opening); }
+         finally { canvas.restoreToCount(save); }
+     }
+@@ -270,7 +280,34 @@ final class StackPainter {
+         if(canFrost&&!frosted&&materialFrameRequester!=null)materialFrameRequester.run();
+         if (!frosted) {
+             paints.card.setColor(fillColor(opening, blurFraction(c, opening)));
+-            canvas.drawRoundRect(r, corner, corner, paints.card);
++            dev.android.dynamicisland.settings.Jelly.round(canvas,r,corner,corner,paints.card);
++        }
++        // a soft glass sheen along the top of an open card
++        if (r.height() > m.pillH * 1.5f) {
++            android.graphics.Paint sheen = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
++            sheen.setShader(new android.graphics.LinearGradient(0, r.top, 0, r.top + r.height() * 0.5f,
++                    0x1FFFFFFF, 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP));
++            canvas.drawRoundRect(r, corner, corner, sheen);
++        }
++        // black fade around the camera, so the hole does not stand out on a light or frosted card
++        if (r.top < m.cy && r.height() > m.pillH * 1.5f) {
++            android.graphics.Paint fade = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
++            fade.setShader(new android.graphics.RadialGradient(m.cx, m.cy, m.pillH * 2.6f,
++                    new int[] {0xFF000000, 0xFF000000, 0x00000000}, new float[] {0f, 0.35f, 1f},
++                    android.graphics.Shader.TileMode.CLAMP));
++            dev.android.dynamicisland.settings.Jelly.round(canvas,r,corner,corner,fade);
++        }
++        if (dev.android.dynamicisland.settings.Jelly.rainbow()) {
++            android.graphics.Paint ring = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
++            android.graphics.SweepGradient sweep = new android.graphics.SweepGradient(r.centerX(), r.centerY(),
++                    new int[] {0xFFFF2D55, 0xFFFFCC00, 0xFF34C759, 0xFF0A84FF, 0xFFBF5AF2, 0xFFFF2D55}, null);
++            android.graphics.Matrix spin = new android.graphics.Matrix();
++            spin.setRotate(t % 3000L * 0.12f, r.centerX(), r.centerY());
++            sweep.setLocalMatrix(spin);
++            ring.setShader(sweep);
++            ring.setStyle(android.graphics.Paint.Style.STROKE);
++            ring.setStrokeWidth(m.outlineW * 3f);
++            dev.android.dynamicisland.settings.Jelly.round(canvas,r,corner,corner,ring);
+         }
+         // iMotion carries its pill contrast rim in the overlay, outside native slot clipping.
+         // This gradient is only the card material's own rim, which develops as the card opens.
+@@ -281,7 +318,7 @@ final class StackPainter {
+                 : rimShader(r, 1.0f, rimSettled, morphOutline));
+         inner.set(r);
+         inner.inset(m.outlineW / 2.0f, m.outlineW / 2.0f);
+-        if (!frosted) canvas.drawRoundRect(inner, corner, corner, paints.cardStroke);
++        if (!frosted) dev.android.dynamicisland.settings.Jelly.round(canvas,inner,corner,corner,paints.cardStroke);
+         if(c.iMode && scene.iMode!=null) {
+             int compactSave=canvas.save();
+             clip.reset();clip.addRoundRect(r,corner,corner,Path.Direction.CW);canvas.clipPath(clip);
+diff --git a/app/src/main/java/dev/android/dynamicisland/island/view/TouchController.java b/app/src/main/java/dev/android/dynamicisland/island/view/TouchController.java
+index c6eb906..fd34028 100644
+--- a/app/src/main/java/dev/android/dynamicisland/island/view/TouchController.java
++++ b/app/src/main/java/dev/android/dynamicisland/island/view/TouchController.java
+@@ -306,6 +306,13 @@ final class TouchController {
+             bubble.inset(-margin, -margin);
+             downOnBubble = bubble.contains(downX, downY);
+         }
++        if (!downOnPill && !downOnBubble && scene.iMode != null) {
++            RectF drop = new RectF();
++            scene.iMode.leftBounds(drop);
++            drop.inset(-margin, -margin);
++            downOnBubble = drop.contains(downX, downY);
++        }
++        if (scene.iMode == null && scene.leftDrop.contains(downX, downY)) downOnBubble = true;
+         if (downOnPill || downOnBubble) {
+             sp.press.animateTo(0.94f, Motion.PRESS_DOWN);
+             view.scheduleFrame();
+@@ -584,13 +591,10 @@ final class TouchController {
+         }
+         if (scene.mode == Mode.COMPACT && horizontal) {
+             Haptics.perform(view, HAPTIC_CONFIRM);
+-            if (dx < 0.0f) {
+-                boolean bubbleSwiped = downOnBubble && scene.secondary != null;
+-                host.onMinimize(bubbleSwiped ? scene.secondary : scene.primary);
+-            } else if (host.hasMinimized()) {
++            if (host.hasMinimized()) {
+                 host.onRestore();
+             } else {
+-                host.onCycle(-1);
++                host.onCycle(dx < 0.0f ? 1 : -1);
+             }
+         } else if (scene.mode == Mode.EXPANDED && axis == Axis.VERTICAL && dy < -m.dp(6)
+                 && dy - (upwardSpeed() * RELEASE_LOOKAHEAD_S) < -m.dp(SWIPE_UP_DISMISS_DP)) {
+@@ -713,6 +717,10 @@ final class TouchController {
+             scene.iMode.open(downActivity,true);
+             return;
+         }
++        if (scene.mode == Mode.COMPACT && scene.iMode == null && scene.leftDrop.contains(downX, downY)) {
++            host.onCycle(1);
++            return;
++        }
+         if (scene.mode == Mode.COMPACT) {
+             director.expandFromPill();
+             return;
+diff --git a/app/src/main/java/dev/android/dynamicisland/settings/Jelly.java b/app/src/main/java/dev/android/dynamicisland/settings/Jelly.java
+new file mode 100644
+index 0000000..7e72305
+--- /dev/null
++++ b/app/src/main/java/dev/android/dynamicisland/settings/Jelly.java
+@@ -0,0 +1,414 @@
++package dev.android.dynamicisland.settings;
++
++import android.animation.ValueAnimator;
++import android.content.SharedPreferences;
++import android.graphics.BlurMaskFilter;
++import android.graphics.Canvas;
++import android.graphics.Paint;
++import android.graphics.RectF;
++import android.graphics.drawable.Drawable;
++import android.view.View;
++import android.widget.TextView;
++
++/** Settings of the jelly mod: written by the app, read inside System UI. */
++public final class Jelly {
++    private static volatile SharedPreferences prefs;
++    private static final java.util.WeakHashMap<TextView, Float> CLOCK_SIZE = new java.util.WeakHashMap<>();
++
++    static void load(SharedPreferences p) {
++        prefs = p;
++        int test = p.getInt("jelly_pay_test", 0);
++        Runnable run = onPayTest;
++        if (payTest >= 0 && test != payTest && run != null) run.run();
++        payTest = test;
++    }
++
++    private static int num(String key, int def) { return prefs == null ? def : prefs.getInt(key, def); }
++    private static boolean on(String key, boolean def) { return prefs == null ? def : prefs.getBoolean(key, def); }
++
++    public static boolean idle() { return on("jelly_idle", false); }
++    public static boolean lockscreen() { return on("jelly_lockscreen", true); }
++    public static boolean hideBar() { return on("jelly_hide_bar", true); }
++    public static volatile boolean onKeyguard;
++    public static boolean rainbow() { return on("jelly_rainbow", false); }
++    public static boolean faceId() { return on("jelly_faceid", true); }
++    public static boolean eyes() { return on("jelly_eyes", false); }
++
++    /** Secret: two eyes beside the camera that look around and blink. */
++    public static void drawEyes(Canvas c, RectF r, float holeD, float d, Paint p) {
++        if (!eyes() || r.width() < 110f * d) return;
++        long t = android.os.SystemClock.uptimeMillis();
++        float blink = t % 3200L < 140L ? 0.15f : 1f;
++        long phase = (t / 1700L) % 4L;
++        float look = phase == 1 ? -2f * d : phase == 3 ? 2f * d : 0f;
++        int color = p.getColor();
++        Paint.Style style = p.getStyle();
++        p.setStyle(Paint.Style.FILL);
++        for (int side = -1; side <= 1; side += 2) {
++            float x = r.centerX() + side * (holeD / 2f + 10f * d);
++            float y = r.centerY();
++            p.setColor(0xFFFFFFFF);
++            c.drawOval(x - 4.5f * d, y - 6f * d * blink, x + 4.5f * d, y + 6f * d * blink, p);
++            p.setColor(0xFF000000);
++            c.drawCircle(x + look, y, 2.2f * d * blink, p);
++        }
++        p.setColor(color);
++        p.setStyle(style);
++    }
++
++    private static final java.util.WeakHashMap<View, IosIcons> ICONS = new java.util.WeakHashMap<>();
++
++    private static void iosIcons(View bar, View end) {
++        IosIcons icons = ICONS.get(bar);
++        if (!on("jelly_ios_icons", false)) {
++            if (icons != null) {
++                bar.getOverlay().remove(icons);
++                ICONS.remove(bar);
++                end.setAlpha(1f);
++            }
++            return;
++        }
++        if (icons == null) {
++            icons = new IosIcons(bar);
++            ICONS.put(bar, icons);
++            bar.getOverlay().add(icons);
++            icons.tick();
++        }
++        end.setAlpha(0f);
++        icons.setBounds(0, 0, bar.getWidth(), bar.getHeight());
++        icons.invalidateSelf();
++    }
++
++    /** Signal, Wi-Fi and battery drawn as vectors, so they are sharp at any size. */
++    private static final class IosIcons extends Drawable {
++        private final java.lang.ref.WeakReference<View> host;
++        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
++        private float shown = -1f;
++        private int level = 100, cell = 4, wifi = 0;
++        private boolean charging;
++        private long readAt;
++
++        IosIcons(View bar) { host = new java.lang.ref.WeakReference<>(bar); }
++
++        void tick() {
++            View bar = host.get();
++            if (bar == null || ICONS.get(bar) != this) return;
++            invalidateSelf();
++            bar.postDelayed(this::tick, charging || Math.abs(shown - level) > 0.5f ? 60 : 1000);
++        }
++
++        private void read(android.content.Context ctx) {
++            long now = android.os.SystemClock.uptimeMillis();
++            if (now - readAt < 1000) return;
++            readAt = now;
++            try {
++                android.content.Intent b = ctx.registerReceiver(null,
++                        new android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED));
++                if (b != null) {
++                    level = b.getIntExtra("level", 100) * 100 / Math.max(1, b.getIntExtra("scale", 100));
++                    charging = b.getIntExtra("plugged", 0) != 0;
++                }
++                android.net.ConnectivityManager net = ctx.getSystemService(android.net.ConnectivityManager.class);
++                android.net.NetworkCapabilities caps = net.getNetworkCapabilities(net.getActiveNetwork());
++                wifi = 0;
++                if (caps != null && caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) {
++                    int rssi = caps.getSignalStrength();
++                    wifi = rssi > -60 ? 3 : rssi > -72 ? 2 : 1;
++                }
++                android.telephony.SignalStrength s =
++                        ctx.getSystemService(android.telephony.TelephonyManager.class).getSignalStrength();
++                cell = s == null ? 0 : s.getLevel();
++            } catch (Throwable ignored) {
++                // a reading that fails keeps its last value
++            }
++        }
++
++        @Override public void draw(Canvas c) {
++            View bar = host.get();
++            if (bar == null) return;
++            read(bar.getContext());
++            float d = bar.getResources().getDisplayMetrics().density * num("jelly_bar_size", 100) / 100f;
++            View clock = find(bar, "clock");
++            int color = clock instanceof TextView ? ((TextView) clock).getCurrentTextColor() : 0xFFFFFFFF;
++            float density = bar.getResources().getDisplayMetrics().density;
++            float right = bar.getWidth() - (18 + num("jelly_end_x", 0)) * density;
++            float cy = bar.getHeight() / 2f + num("jelly_end_y", 0) * density;
++            shown = shown < 0 ? level : shown + (level - shown) * 0.2f;
++            // battery
++            float left = right - 27 * d;
++            p.setStyle(Paint.Style.STROKE);
++            p.setStrokeWidth(1.2f * d);
++            p.setColor(color);
++            p.setAlpha(110);
++            c.drawRoundRect(left, cy - 6.5f * d, right - 2.5f * d, cy + 6.5f * d, 4 * d, 4 * d, p);
++            p.setStyle(Paint.Style.FILL);
++            c.drawRoundRect(right - 1.5f * d, cy - 2 * d, right, cy + 2 * d, d, d, p);
++            p.setColor(charging ? 0xFF30D158 : level <= 20 ? 0xFFFF453A : color);
++            if (charging) p.setAlpha(205 + (int) (50 * Math.sin(android.os.SystemClock.uptimeMillis() / 250.0)));
++            float full = 20.5f * d;
++            c.drawRoundRect(left + 2 * d, cy - 4.5f * d, left + 2 * d + full * shown / 100f, cy + 4.5f * d,
++                    2.5f * d, 2.5f * d, p);
++            // wifi
++            float x = left - 6 * d;
++            if (wifi > 0) {
++                float wx = x - 8 * d, wy = cy + 6 * d;
++                p.setStyle(Paint.Style.STROKE);
++                p.setStrokeWidth(2.4f * d);
++                p.setStrokeCap(Paint.Cap.ROUND);
++                for (int i = 0; i < 3; i++) {
++                    float rad = (2 + i * 4.4f) * d;
++                    p.setColor(color);
++                    p.setAlpha(i < wifi ? 255 : 80);
++                    c.drawArc(wx - rad, wy - rad, wx + rad, wy + rad, 228, 84, false, p);
++                }
++                x -= 21 * d;
++            }
++            // mobile signal
++            p.setStyle(Paint.Style.FILL);
++            for (int i = 0; i < 4; i++) {
++                float bx = x - (4 - i) * 4.6f * d;
++                p.setColor(color);
++                p.setAlpha(i < cell ? 255 : 80);
++                c.drawRoundRect(bx, cy + 6 * d - (4.5f + i * 2.5f) * d, bx + 3.2f * d, cy + 6 * d, d, d, p);
++            }
++        }
++        @Override public void setAlpha(int alpha) { }
++        @Override public void setColorFilter(android.graphics.ColorFilter filter) { }
++        @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
++    }
++
++    /** Digits of Inter SemiBold (SIL Open Font License), everything else falls back to the system font. */
++    private static final String DIGITS = String.join("", new String[] {
++            "T1RUTwAMAIAAAwBAQ0ZGILK/ftEAAADUAAAM7kdERUYALwAiAAAREAAAAChHUE9TKuwlwgAAETgAAAJIR1NVQi+tLmQAABOAAAAA",
++            "fE9TLzJxVpa0AAAOtAAAAGBjbWFwRTXfwgAAEIgAAABmaGVhZDCY8poAAA3EAAAANmhoZWEWQgofAAAOkAAAACRobXR4pWkS4QAA",
++            "DfwAAACUbWF4cAAlUAAAAADMAAAABm5hbWUbBDTNAAAPFAAAAXRwb3N0/rgArQAAEPAAAAAgAABQAAAlAAABAAQCAAEBAQ9JbnRl",
++            "ci1TZW1pQm9sZAABAQFD+CwA+C0B+C4MAPgvAvgwA/gxBPvfDAP3QQwEHkiCjI+Lix5IgoyPi4sMBxz51P05HBSqHAjjBff/D48c",
++            "DOoS+CERABcBAQgOFBwjKjA4QEdPWGBpcHiAg63V4+jxemVyby50Zm9uZS50ZnR3by50ZnRocmVlLnRmZm91ci50ZmZpdmUudGZz",
++            "aXgudGZzZXZlbi50ZmVpZ2h0LnRmbmluZS50ZmNvbW1hLnRmcGVyaW9kLnRmY29sb24udGZoeXBoZW4udGZwbHVzLnRmbWludXMu",
++            "dGZzcGFjZS50ZjQuMEludGVyIFVJIGFuZCBJbnRlciBpcyBhIHRyYWRlbWFyayBvZiByc21zLkNvcHlyaWdodCAyMDE2IFRoZSBJ",
++            "bnRlciBQcm9qZWN0IEF1dGhvcnNJbnRlciBTZW1pQm9sZEludGVyU2VtaS1ib2xkAAABABEJAYcQABAAAA4AAA0AAA8AABsAAAwA",
++            "AKYAAAYAAAEAACUCAAEAAwBlAIwA7AGFAccCPQLPAvIDqAQ6BJgEzAUsBcQGBgZ8Bw4HMQfnCHkIjQiwCPMJBgk4CUwJTwlmCXoJ",
++            "jwmyCfUKKAo9CwwLD+EO6Pk4dxX3/ov3Zvesi/h4CIv4dvto97D7/IsI+/2L+2j7r4v8dwiL/Hj3Z/us9/6LCIv3dBX7WIv7APdY",
++            "i/fsCIv37PcB91v3V4sI91aL9wH7Wov77QiL++z7AftY+1aLCA78HPlhHAXSFfu8iwX72/t+BYv7kgX38PeOBZWLBYsc+xwF952L",
++            "BQ6d9xqLFfqPiwWL93MF/R2LBYuWBfeX95wF97f3rdj3Gov3OQiL9437XvdL+7+LCPu7i/tl+0yL+64I95OLBYv3Levq9yqLCPch",
++            "i/U0i/sgCIv7Ej0x+yX7KAj8mfyRBQ64+R93FffSi/d790qL948Ii/dO+wf3G/tkqAiLlwX3Na/3APcLi/c8CIv3dvtV9077vYsI",
++            "+7WL+3T7QYb7jAj3lYsFj/cS9wnY9x6LCPcgi+c3i/sSCIv7FyA0+y+LCPsYiwWL+2IF9xiLBfdRi/cELIv7HAiL+xn7BjH7NIsI",
++            "+yuL+wnZhPcOCPuhiwWS+4/3dPtB982LCA719vepFflZiwWL+6kF95SLBYv3qQX3VIsFi/dwBftUiwWL+nUF++CLBf0N/nwF+V6S",
++            "FfxNiwWLlwX4Qfk5BZeLBQ6p+R93FffOi/dw92qL97sIi/ey+1z3Y/uiiwj7DIv7AFxTSgiDiwW2+CAF+RWLBYv3dAX984sFPv2U",
++            "BfeGZAW9wumw5osI9zeL9wr7Dov7PgiL+zz7BvsK+zSLCPsbi/sC4IP3Dgj7l4sFkvuK92r7Rve3iwgOv/kzdxX31Yv3a/dvi/e5",
++            "CIv3r/td91/7mYsI+zSL+yA+RPsVCICLBYv30PcI91P3ZIsI9xWL4j+n+wYI95qLBWv3hvtY90f7qosI+/mL+3f7v4v8kQiL/Lb3",
++            "sPtE97CLCIr3bRX7M4v7CvcYi/cxCIv3L/cO9xj3MosI9zOL9wj7EYv7NQiL+zf7DPsT+zKLCA49902LFfeqiwX5DhwE7AWL93oF",
++            "/oqLBYv7dAX5dIsFi4EFDsD5I3cV99aL93v3RYv3hgiL9077Hvcw+0GpCIuUBfcrrfT3HIv3NQiL93n7aPc++7KLCPu0i/tm+z6L",
++            "+3kIi/s18vsc9y5pCIuCBftFbfsa+zCL+04Ii/uG93j7RffYiwiL92IV+z2L+wHpi/ceCIv3I/cJ8fc1iwj3M4v3CiWL+yMIi/sf",
++            "+wIu+zuLCIv5OxX7H4sp5Yv3FgiL9xXq4fciiwj3IIvsNYv7FQiL+xYnMfsdiwgOv/kFdhX3+Iv3dve/i/iTCIv4tvuv90L7ro0I",
++            "+9eP+2z7c4v7ugiL+633Xftg95qLCPc1i/cf2tP3EwiViwWL+9L7CftT+2KLCPsXizTZcfcHCPuciwWr+4j3WPtI96yLCJf5dxX7",
++            "Mov7CPcRi/c1CIv3NvcM9xP3MosI9zSL9wr7GYv7LQiL+zD7D/sZ+zOLCA7O+St3Fff+i/dT96yL+HgIi/h2+1X3sPv8iwj7/Yv7",
++            "Vfuvi/x3CIv8ePdT+6z3/4sIi/d0FftViyj3TYv39wiL9/nu9073VYsI91SL7vtOi/v5CIv79yj7TftUiwgOzvdVixX6ZosFi/du",
++            "BfvSiwWLHAT4Bfu8iwX72/t+BYv7kgX38PeOBZWLBYv+ngX8H4sFDs73MosV+o+LBYv3cwX9HYsFi5YF95f3nAX3t/et2Pcai/c5",
++            "CIv3jftf90v7vosI+7uL+2X7TIv7rgj3k4sFi/ct6+r3KYsI9yKL9TSL+yAIi/sSPTH7JfsoCPyZ/JEFDs75F3cV99KL93r3Sov3",
++            "jwiL9077Bvcb+2SoCIuXBfc1r/b3C4v3PAiL93b7VPdO+72LCPu1i/t0+0GG+4wI95WLBY73EvcK2Pceiwj3IIvnN4v7EgiL+xcg",
++            "NPsviwj7GIsFi/tiBfcYiwX3UYv3BCyL+xwIi/sZ+wYx+zSLCPsri/sJ2YT3Dgj7oYsFkvuP93P7QffOiwgOzt/3qRX5WYsFi/up",
++            "BfeUiwWL96kF91SLBYv3cAX7VIsFi/p1BfvgiwX9Df58BfldkhX8TIsFi5cF+ED5OQWXiwUOzvkhdxX3zov3cPdqi/e7CIv3svtc",
++            "92P7oosI+wyL+wBcU0oIg4sFtvggBfkViwWL93QF/fOLBT79lAX3hmQFvcLpsOWLCPc4i/cK+w6L+z4Ii/s8+wb7Cvs0iwj7G4v7",
++            "AuCD9w4I+5eLBZL7ivdq+0b3t4sIDs75O3cV99WL92r3b4v3uQiL96/7XPdf+5mLCPs0i/sgPkP7FQiBiwWL99D3B/dT92SLCPcW",
++            "i+E/p/sGCPeaiwVr94b7WPdH+6qLCPv5i/t2+7+L/JEIi/y296/7RPexiwiJ920V+zOL+wr3GIv3MQiL9y/3DvcY9zKLCPczi/cJ",
++            "+xGL+zUIi/s3+w37E/syiwgOzveVixX3qosF+Q4cBOwFi/d6Bf6KiwWL+3QF+XSLBYuBBQ7O+Sp3FffWi/d790WL94YIi/dO+x/3",
++            "MPtAqQiLlAX3Kq309xyL9zUIi/d5+2j3Pvuxiwj7tIv7Zvs+i/t5CIv7NfL7HPcuaQiLggX7RW37Gvswi/tOCIv7hvd4+0X32IsI",
++            "i/diFfs+i/sA6Yv3HgiL9yP3CfH3NYsI9zOL9woli/sjCIv7H/sCLvs7iwiL+TsV+x+LKOWL9xYIi/cV6+H3IosI9yCL7DWL+xUI",
++            "i/sWJzH7HYsIDs75DHYV9/iL93b3v4v4kwiL+Lb7r/dC+66NCPvWj/ts+3OL+7oIi/ut9137YPeaiwj3NIv3INrS9xMIlosFi/vS",
++            "+wn7U/tjiwj7F4s12XD3Bwj7m4sFqvuI91j7SPesiwiY+XcV+zOL+wf3EYv3NQiL9zb3DPcT9zKLCPc0i/cJ+xmL+y0Ii/sw+w/7",
++            "GfsyiwgO/VjV/BMV90qLBfdC+O8F+6CLBQ79WPeqehXli9HRi+UIi+RF0TGLCDCLRUWLMgiLMdFF5osIDv1Y96p6FeWL0dGL5QiL",
++            "5EXRMYsIMItFRYsyCIsx0UXmiwiL+ZAV5YvR0YvlCIvlRdAxiwgwi0VGizEIizHRReaLCA7O+nj5bBX9MosFi/trBfkyiwUOzvi5",
++            "4xX3dYsFi/ghBfgaiwWL92kF/BqLBYv4IAX7dYsFi/wgBfwaiwWL+2kF+BqLBQ7OHASE+VUV/m+LBYv7eAX6b4sFDv1YDvx2+Xoc",
++            "BhgV+3iLBfx0HPkIBfd4iwUO+8X5v/lsFf0yiwWL+2sF+TKLBQ788fcO/BMV90qLBfdD+O8F+6GLBQ788ffaehXli9LRi+UIi+RE",
++            "0TGLCDGLRUWLMgiLMdFF5YsIDvzx99p6FeWL0tGL5QiL5ETRMYsIMYtFRYsyCIsx0UXliwiL+ZAV5YvS0YvlCIvlRNAxiwgxi0VG",
++            "izEIizHRReWLCA73DPjU4xX3dosFi/ghBfgaiwWL92kF/BqLBYv4IAX7dosFi/wgBfwZiwWL+2kF+BmLBQ73DBwEn/lVFf5viwWL",
++            "+3gF+m+LBQ75sxwGB3AV91+L9wL3Jov3QgiL2QWL90Eg9yf7YosI+12L+wb7Jov7QgiLPQWL+0H3Avsn92GLCP6Y+csV91+L9wL3",
++            "Jov3QgiL2QWL90Eg9yf7YosI+12L+wb7Jov7QgiLPQWL+0H3Avsn92GLCCb9sBX3V4sF+pQcBdIF+1eLBfQc+rkVLotr14vZCIvZ",
++            "BYvXrNrniwjri6Y9iz4Iiz0Fiz1tPy6LCP6Y+csVLots14vZCIvZBYvXq9rniwjri6Y9iz4Iiz0Fiz1tPy6LCA79eg4cBOoVAAAA",
++            "AQAAAAQAAHx8lCJfDzz1AAMIAAAAAADhgFONAAAAAOGAU9f51P1bFKoI4wAAAAMAAgAAAAAAAAVAAUgFRwBnA2IAXgT8AH4FFwBr",
++            "BVQAawUIAIsFHgBnBJwAUwUfAGcFHgBnBS0AbQUtAMEFLQCWBS0AYwUtAFQFLQCNBS0AbwUtAJsFLQBuBS0AbwImAEoCJgB1AiYA",
++            "dQUtAUYFLQCfBS0AqQImAAADCAAiA7kAjQKNAHoCjQCmAo0ApgViALsFYgDECAkAyAIEAAAAAQAAB8D+EgAAFXT51fZzFKoAAQAA",
++            "AAAAAAAAAAAAAAAAACUABAU6AlgABQAABTMEzQAAAJoFMwTNAAACzQCtAp8AAAIABwMAAAACAAQAAAABAAAAQAAAAAAAAAAAUlNN",
++            "UwDAACAiEgfA/hIAAAfAAe4AAAABAAAAAAReBdIAAAAgAAgAAAAHAFoAAwABBAkAAABQAAAAAwABBAkAAQAcAFAAAwABBAkAAgAO",
++            "AGwAAwABBAkAAwBOAHoAAwABBAkABAAcAFAAAwABBAkABQA2AMgAAwABBAkABgAcAP4AQwBvAHAAeQByAGkAZwBoAHQAIAAyADAA",
++            "MQA2ACAAVABoAGUAIABJAG4AdABlAHIAIABQAHIAbwBqAGUAYwB0ACAAQQB1AHQAaABvAHIAcwBJAG4AdABlAHIAIABTAGUAbQBp",
++            "AEIAbwBsAGQAUgBlAGcAdQBsAGEAcgA0AC4AMAAwADAAOwBnAGkAdAAtAGEANQAyADEAMwAxADUAOQA1ADsAUgBTAE0AUwA7AEkA",
++            "bgB0AGUAcgAtAFMAZQBtAGkAQgBvAGwAZABWAGUAcgBzAGkAbwBuACAANAAuADAAMAAwADsAZwBpAHQALQBhADUAMgAxADMAMQA1",
++            "ADkANQBJAG4AdABlAHIALQBTAGUAbQBpAEIAbwBsAGQAAAACAAAAAwAAABQAAwABAAAAFAAEAFIAAAAOAAgAAgAGACAAJQAvADkA",
++            "OiIS//8AAAAgACUAKwAwADoiEv//AAT//gAA/9H/5t4QAAEAAAAAAAoAAAAAAAAAAAAhAB4AHQAfABwAAAADAAAAAAAA/rUArQAA",
++            "AAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAMAAAAAAAAAAIABAABAAEAAQADAAQAAQALAAsAAQANAA4AAQABAAAACgAkADIAAkRGTFQA",
++            "DmxhdG4ADgAEAAAAAP//AAEAAAABa2VybgAIAAAAAQAAAAEABAAJAAgAAgAKABIAAQACAAAAEAABAAIAAABWAAEAFAAEAAAABQAi",
++            "ACwANgBAAEAAAQAFAAYABwAIAB4AHwACAB7/zgAf/84AAgAe/8AAH//AAAIABv/sAAr/7AADAAb/7QAK/+oAJP/WAAIBAAAEAAAB",
++            "FgFgAAoADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/8QAAAAD/ygAAAAD/zAAAAAAAAAAAAAAAAAAAAAAAAAAA",
++            "AAAAAAAAAAAAAAAA/8f/zgAA/0r/1P/KAAAAAAAAAAAAAP/UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/HAAAAAAAAAAD/2AAAAAAA",
++            "AAAAAAAAAP+7AAAAAAAA/78AAAAAAAAAAAAAAAD/u/8A/+D/3v+JAAAAKP/jAAAAAAAAAAAAAP+vAAAAAAAAAAAAAAAAAAAAAAAA",
++            "AAAAAAAAAAAAAP/gAAAAAAAAAAAAAAACAAMAAQAFAAAACAAKAAUAHAAiAAgAAQABACIABQAAAAkABAAGAAAAAAAHAAQABQAAAAAA",
++            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAABAAMAAwACAAEAAQABAAEAIgAEAAcACwAFAAYAAAAEAAgACQAAAAAAAAAA",
++            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAEAAwADAAIAAQABAAEAAAAKACQAMgACREZMVAAObGF0bgAOAAQAAAAA//8A",
++            "AQAAAAF0bnVtAAgAAAABAAAAAQAEAAEAAAABAAgAAgAoABEACwAMAA0ADgAPABAAEQASABMAFAAYABUAFgAXABkAGgAbAAIAAwAB",
++            "AAoAAAAdACIACgAkACQAEA=="});
++    private static android.graphics.Typeface digits;
++
++    public static boolean iosFont() { return on("jelly_font", true); }
++    public static boolean keepPill() { return on("jelly_keep_pill", true); }
++
++    public static synchronized android.graphics.Typeface digits(android.graphics.Typeface fallback) {
++        if (!iosFont()) return fallback;
++        if (digits == null) {
++            try {
++                byte[] bytes = android.util.Base64.decode(DIGITS, android.util.Base64.DEFAULT);
++                java.nio.ByteBuffer buffer = java.nio.ByteBuffer.allocateDirect(bytes.length);
++                buffer.put(bytes).rewind();
++                android.graphics.fonts.Font font = new android.graphics.fonts.Font.Builder(buffer).build();
++                digits = new android.graphics.Typeface.CustomFallbackBuilder(
++                        new android.graphics.fonts.FontFamily.Builder(font).build())
++                        .setSystemFallback("sans-serif").build();
++            } catch (Exception e) {
++                return fallback;
++            }
++        }
++        return digits;
++    }
++
++    public static int shrink() { return num("jelly_shrink", 30); }
++    public static boolean appleIcons() { return on("jelly_apple_icons", true); }
++    public static boolean appleCard() { return on("jelly_apple_card", true); }
++    /** Extra distance of an open card from the pill, portrait only. */
++    public static int cardY() {
++        boolean portrait = android.content.res.Resources.getSystem().getConfiguration().orientation
++                != android.content.res.Configuration.ORIENTATION_LANDSCAPE;
++        return portrait ? num("jelly_card_y", 0) : 0;
++    }
++    public static boolean inShade() { return on("jelly_in_shade", true); }
++    public static boolean appleMotion() { return on("jelly_apple_motion", true); }
++    public static boolean pay() { return on("jelly_pay", true); }
++    /** True while the notification shade is pulled down: the pill narrows so the icons stay readable. */
++    public static volatile boolean shadeOpen;
++    public static volatile Runnable onPayTest;
++    private static int payTest = -1;
++    public static int sideAlong() { return num("jelly_side_along", 0); }
++    public static int sideOut() { return num("jelly_side_out", 0); }
++    public static int sideLength() { return num("jelly_side_len", 0); }
++    public static float squash() { return num("jelly_stretch", 100) / 100f; }
++    public static float speed() { return num("jelly_speed", 100) / 100f; }
++    public static float damping(float d) { return d < 0.8f ? d * (1.4f - 0.8f * num("jelly_strength", 50) / 100f) : d; }
++    public static float imotion() { return 1.25f - num("jelly_strength", 50) / 200f; }
++    public static float wave() {
++        return idle() ? (float) Math.sin(android.os.SystemClock.uptimeMillis() % 1600L / 1600.0 * 2 * Math.PI) : 0f;
++    }
++
++    /** drawRoundRect that softens and dims outlines; fills are drawn untouched. */
++    public static void round(Canvas canvas, RectF r, float rx, float ry, Paint paint) {
++        if (paint.getStyle() != Paint.Style.STROKE) {
++            canvas.drawRoundRect(r, rx, ry, paint);
++            return;
++        }
++        int alpha = paint.getAlpha();
++        float width = paint.getStrokeWidth();
++        float soft = num("jelly_rim_soft", 0) / 100f;
++        paint.setAlpha(Math.round(alpha * num("jelly_rim_alpha", 40) / 100f));
++        if (soft > 0f) paint.setMaskFilter(new BlurMaskFilter(Math.max(0.5f, width * 2.5f * soft), BlurMaskFilter.Blur.NORMAL));
++        canvas.drawRoundRect(r, rx, ry, paint);
++        paint.setMaskFilter(null);
++        paint.setAlpha(alpha);
++    }
++
++    /** Clock text is resized rather than scaled, so it stays sharp. */
++    public static void styleBar(View bar) {
++        float density = bar.getResources().getDisplayMetrics().density;
++        boolean sideways = bar.getResources().getConfiguration().orientation
++                == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
++        float size = sideways ? 1f : num("jelly_bar_size", 100) / 100f;
++        if (sideways) density = 0f;
++        View clock = find(bar, "clock");
++        if (clock instanceof TextView) {
++            TextView t = (TextView) clock;
++            Float base = CLOCK_SIZE.get(t);
++            if (base == null) { base = t.getTextSize(); CLOCK_SIZE.put(t, base); }
++            if (Math.abs(t.getTextSize() - base * size) > 0.5f) t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, base * size);
++            // a bigger clock must not be cut off by the width System UI measured for the small one
++            int need = (int) Math.ceil(t.getPaint().measureText(t.getText().toString())) + t.getPaddingLeft() + t.getPaddingRight();
++            t.setEllipsize(null);
++            android.graphics.Typeface face = digits(t.getTypeface());
++            if (t.getTypeface() != face) { t.setFontFeatureSettings("tnum"); t.setTypeface(face); }
++            if (size <= 1f) need = 0;
++            if (t.getMinWidth() != need) t.setMinWidth(need);
++            for (android.view.ViewParent p = t.getParent(); p instanceof android.view.ViewGroup; p = p.getParent()) {
++                ((android.view.ViewGroup) p).setClipChildren(false);
++                ((android.view.ViewGroup) p).setClipToPadding(false);
++            }
++        }
++        View start = find(bar, "status_bar_start_side_content");
++        if (start != null) {
++            start.setTranslationX(num("jelly_start_x", 0) * density);
++            start.setTranslationY(num("jelly_start_y", 0) * density);
++        }
++        View end = find(bar, "status_bar_end_side_content");
++        if (end != null) {
++            // an enlarged battery must be able to draw outside the box measured for the small one
++            for (View v = end; v instanceof android.view.ViewGroup && size > 1f;
++                    v = v.getParent() instanceof View ? (View) v.getParent() : null) {
++                ((android.view.ViewGroup) v).setClipChildren(false);
++                ((android.view.ViewGroup) v).setClipToPadding(false);
++            }
++            end.setPivotX(end.getWidth());
++            end.setPivotY(end.getHeight() / 2f);
++            end.setScaleX(size);
++            end.setScaleY(size);
++            end.setTranslationX(-num("jelly_end_x", 0) * density);
++            end.setTranslationY(num("jelly_end_y", 0) * density);
++            iosIcons(bar, end);
++        }
++    }
++
++    private static View find(View bar, String name) {
++        int id = bar.getResources().getIdentifier(name, "id", "com.android.systemui");
++        return id == 0 ? null : bar.findViewById(id);
++    }
++
++    /** Face ID style unlock: a black capsule springs out of the camera and the lock opens. */
++    public static void playUnlock(View bar) {
++        if (bar.getWidth() == 0) return;
++        final float d = bar.getResources().getDisplayMetrics().density;
++        final float[] t = {0f};
++        final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
++        Drawable drawable = new Drawable() {
++            @Override public void draw(Canvas c) {
++                float x = t[0];
++                float grow = x < 0.25f ? x / 0.25f : x > 0.8f ? (1f - x) / 0.2f : 1f;
++                grow = grow * grow * (3f - 2f * grow);
++                float cx = bar.getWidth() / 2f;
++                float cy = bar.getHeight() / 2f;
++                float h = 34f * d;
++                float w = h + 110f * d * grow;
++                p.setStyle(Paint.Style.FILL);
++                p.setColor(0xFF000000);
++                p.setAlpha(Math.round(255 * Math.min(1f, grow * 3f)));
++                c.drawRoundRect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, h / 2, h / 2, p);
++                float open = Math.max(0f, Math.min(1f, (x - 0.35f) / 0.2f));
++                float lx = cx - w / 2 + 22f * d;
++                p.setColor(open < 1f ? 0xFFFFFFFF : 0xFF30D158);
++                p.setAlpha(Math.round(255 * grow));
++                c.drawRoundRect(lx - 6 * d, cy - d, lx + 6 * d, cy + 8 * d, 2 * d, 2 * d, p);
++                p.setStyle(Paint.Style.STROKE);
++                p.setStrokeWidth(2 * d);
++                float lift = 4f * d * open;
++                c.drawArc(lx - 4 * d, cy - 8 * d - lift, lx + 4 * d, cy + 2 * d - lift, 180, 180, false, p);
++                c.drawLine(lx - 4 * d, cy - 3 * d - lift, lx - 4 * d, cy - d - lift, p);
++            }
++            @Override public void setAlpha(int alpha) { }
++            @Override public void setColorFilter(android.graphics.ColorFilter filter) { }
++            @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
++        };
++        drawable.setBounds(0, 0, bar.getWidth(), bar.getHeight());
++        bar.getOverlay().add(drawable);
++        ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
++        a.setDuration(1300);
++        a.addUpdateListener(v -> { t[0] = (float) v.getAnimatedValue(); drawable.invalidateSelf(); });
++        a.addListener(new android.animation.AnimatorListenerAdapter() {
++            @Override public void onAnimationEnd(android.animation.Animator animation) { bar.getOverlay().remove(drawable); }
++        });
++        a.start();
++    }
++}
+diff --git a/app/src/main/java/dev/android/dynamicisland/settings/ModuleSettings.java b/app/src/main/java/dev/android/dynamicisland/settings/ModuleSettings.java
+index 8485839..d79b226 100644
+--- a/app/src/main/java/dev/android/dynamicisland/settings/ModuleSettings.java
++++ b/app/src/main/java/dev/android/dynamicisland/settings/ModuleSettings.java
+@@ -644,7 +644,8 @@ public final class ModuleSettings {
+         if (remote == null) {
+             // A failed provider read is not an empty settings snapshot. Keep the last good values unless
+             // the shared file itself is readable and authoritatively reports an empty store.
+-            if (!prefs.getFile().canRead()) return null;
++            // an empty file is not "the user reset everything": keep what was last read
++            if (!prefs.getFile().canRead() || prefs.getAll().isEmpty()) return null;
+             boolean fresh = !loaded || first || fileChanged || viaProvider;
+             loaded = true;
+             viaProvider = false;
+@@ -739,7 +740,7 @@ public final class ModuleSettings {
+             legacyAnimation = source.getBoolean(KEY_LEGACY_ANIMATION, false);
+             applyAnimationSpeed(source);
+             iMode = source.getBoolean(KEY_I_MODE, false);
+-            alwaysVisible = source.getBoolean(KEY_ALWAYS_VISIBLE, false);
++            alwaysVisible = source.getBoolean(KEY_ALWAYS_VISIBLE, false); Jelly.load(source);
+             notchStyle = source.getBoolean(KEY_NOTCH_STYLE, false);
+             popupSeconds = readPopupSeconds(source);
+             chargingText = source.getBoolean(KEY_CHARGING_TEXT, false);
+@@ -866,7 +867,7 @@ public final class ModuleSettings {
+         legacyAnimation = settings.getBoolean(KEY_LEGACY_ANIMATION, false);
+         applyAnimationSpeed(settings);
+         iMode = settings.getBoolean(KEY_I_MODE, false);
+-        alwaysVisible = settings.getBoolean(KEY_ALWAYS_VISIBLE, false);
++        alwaysVisible = settings.getBoolean(KEY_ALWAYS_VISIBLE, false); Jelly.load(settings);
+         notchStyle = settings.getBoolean(KEY_NOTCH_STYLE, false);
+         popupSeconds = readPopupSeconds(settings);
+         chargingText = settings.getBoolean(KEY_CHARGING_TEXT, false);
+diff --git a/app/src/main/java/dev/android/dynamicisland/settings/SettingsActivity.java b/app/src/main/java/dev/android/dynamicisland/settings/SettingsActivity.java
+index d140206..0b93f69 100644
+--- a/app/src/main/java/dev/android/dynamicisland/settings/SettingsActivity.java
++++ b/app/src/main/java/dev/android/dynamicisland/settings/SettingsActivity.java
+@@ -337,6 +337,8 @@ public final class SettingsActivity extends Activity {
+         statusRequested = SystemClock.elapsedRealtime();
+         statusHandler.post(statusPoll);
+         ui.category(page, getString(R.string.hub_settings));
++        LinearLayout jelly = ui.card(page);
++        ui.linkRow(jelly, "Желе-мод v11", "Желе, экран блокировки, ширина", () -> open(this::jellyPage));
+         LinearLayout main = ui.card(page);
+         ui.linkRow(main, getString(R.string.ui_notifications), getString(R.string.ui_notifications_summary), () -> open(this::notificationsPage));
+         ui.linkRow(main, getString(R.string.ui_appearance), getString(R.string.ui_appearance_summary), () -> open(this::displayPage));
+@@ -407,6 +409,139 @@ public final class SettingsActivity extends Activity {
+         return ui.radioGroup(page, getString(title), getString(desc), names, tags, selected, which -> { save.accept(which); refreshPreview(sample); });
+     }
+ 
++    private void jellyPage() {
++        subPage("Желе-мод v19");
++        ui.card(page).addView(new Preview(), new LinearLayout.LayoutParams(-1,
++                Math.round(150 * getResources().getDisplayMetrics().density)));
++        LinearLayout presets = ui.card(page);
++        preset(presets, "Как на iPhone", "Мягко и точно", 50, 100, 100);
++        preset(presets, "Жидкое желе", "Долгий пружинистый отскок", 80, 170, 120);
++        preset(presets, "Быстрый и спокойный", "Почти без отскока", 20, 50, 75);
++        LinearLayout island = ui.card(page);
++        jellySwitch(island, "Живое желе в покое", "Колышется только в длину", "jelly_idle", false);
++        jellySwitch(island, "На экране блокировки", "Содержимое видно без разблокировки", "jelly_lockscreen", true);
++        jellySwitch(island, "Анимация разблокировки", "Замок открывается как при Face ID", "jelly_faceid", true);
++        jellySwitch(island, "Прятать строку состояния", "Пока остров раскрыт", "jelly_hide_bar", true);
++        jellySwitch(island, "Радужный остров", "Переливающаяся обводка", "jelly_rainbow", false);
++        ui.linkRow(island, "Размер как на iPhone", "Высота и ширина таблетки", () -> {
++            int w = getResources().getConfiguration().screenWidthDp;
++            prefs.edit().putInt(ModuleSettings.KEY_PILL_H_PCT, 20)
++                    .putInt(ModuleSettings.KEY_PILL_MIN_W_DP, w / 2)
++                    .remove(ModuleSettings.KEY_PILL_MAX_W_DP).apply();
++            android.widget.Toast.makeText(this, "Готово", android.widget.Toast.LENGTH_SHORT).show();
++        });
++        jellySwitch(island, "Значки как на iPhone", "Сигнал, Wi-Fi и батарея; остальные значки справа скрываются", "jelly_ios_icons", false);
++        jellySwitch(island, "Секрет: живые глазки", "Моргают и смотрят по сторонам из острова", "jelly_eyes", false);
++        jellySwitch(island, "Остров всегда на месте", "Не пропадает, пока открыта карточка", "jelly_keep_pill", true);
++        jellySwitch(island, "Шрифт цифр как у Apple", "Часы и таймеры. После изменения перезагрузи телефон", "jelly_font", true);
++        jellySwitch(island, "Значки как у Apple", "Самолёт, вибрация и беззвучный режим с анимацией", "jelly_apple_icons", true);
++        jellySwitch(island, "Раскрытие карточки как у Apple", "Быстро и плавно, без лишней тряски", "jelly_apple_card", true);
++        LinearLayout place = ui.card(page);
++        jellySlider(place, "Закрытый остров: вверх и вниз", ModuleSettings.KEY_PILL_Y_DP, -16, 64, 0);
++        jellySwitch(place, "Оставлять в шторке", "Остров виден в уведомлениях и центре управления", "jelly_in_shade", true);
++        LinearLayout pay = ui.card(page);
++        jellySwitch(pay, "Анимация оплаты", "По уведомлению кошелька или банка об оплате", "jelly_pay", true);
++        jellySwitch(pay, "Движения как у Apple", "Содержимое вырастает из острова", "jelly_apple_motion", true);
++        ui.linkRow(pay, "Проверить анимацию оплаты", "Сверни приложение: остров покажет её через пару секунд",
++                () -> prefs.edit().putInt("jelly_pay_test", (int) (System.currentTimeMillis() % 1000000000L)).apply());
++        LinearLayout side = ui.card(page);
++        jellySlider(side, "Горизонтально: вдоль края (вверх и вниз)", "jelly_side_along", -150, 150, 0);
++        jellySlider(side, "Горизонтально: дальше от края", "jelly_side_out", -10, 40, 0);
++        jellySlider(side, "Горизонтально: длина острова (0 обычная)", "jelly_side_len", 0, 300, 0);
++        LinearLayout motion = ui.card(page);
++        jellySlider(motion, "Раскрытая карточка: ниже или выше", "jelly_card_y", -10, 120, 0);
++        jellySlider(motion, "Сжатие при третьей капле", "jelly_shrink", 0, 80, 30);
++        jellySlider(motion, "Отскок желе", "jelly_strength", 0, 100, 50);
++        jellySlider(motion, "Растяжение", "jelly_stretch", 0, 250, 100);
++        jellySlider(motion, "Длительность анимации, %", "jelly_speed", 60, 160, 100);
++        LinearLayout rim = ui.card(page);
++        jellySlider(rim, "Яркость контура", "jelly_rim_alpha", 0, 100, 40);
++        jellySlider(rim, "Размытие контура", "jelly_rim_soft", 0, 100, 0);
++        LinearLayout bar = ui.card(page);
++        jellySlider(bar, "Размер строки состояния, %", "jelly_bar_size", 100, 135, 100);
++        jellySlider(bar, "Время: от левого угла", "jelly_start_x", -10, 40, 0);
++        jellySlider(bar, "Время: вверх и вниз", "jelly_start_y", -10, 10, 0);
++        jellySlider(bar, "Значки: от правого угла", "jelly_end_x", -10, 40, 0);
++        jellySlider(bar, "Значки: вверх и вниз", "jelly_end_y", -10, 10, 0);
++    }
++
++    private void preset(LinearLayout card, String title, String text, int bounce, int stretch, int time) {
++        ui.linkRow(card, title, text, () -> {
++            prefs.edit().putInt("jelly_strength", bounce).putInt("jelly_stretch", stretch)
++                    .putInt("jelly_speed", time).apply();
++            android.widget.Toast.makeText(this, "Применено: " + title, android.widget.Toast.LENGTH_SHORT).show();
++        });
++    }
++
++    /** A drawn island that moves with the current slider values; tap it to open and close. */
++    private final class Preview extends android.view.View {
++        private final dev.android.dynamicisland.island.graphics.Spring open =
++                new dev.android.dynamicisland.island.graphics.Spring(0f, 0.5f, 0.7f).setValueThreshold(0.001f);
++        private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
++        private long last;
++
++        Preview() {
++            super(SettingsActivity.this);
++            setOnClickListener(v -> {
++                float time = prefs.getInt("jelly_speed", 100) / 100f;
++                float damping = 0.75f * (1.4f - 0.8f * prefs.getInt("jelly_strength", 50) / 100f);
++                open.animateTo(open.target() > 0.5f ? 0f : 1f, 0.5f * time, damping);
++                last = 0;
++                invalidate();
++            });
++        }
++
++        @Override protected void onDraw(android.graphics.Canvas c) {
++            long now = android.os.SystemClock.uptimeMillis();
++            boolean moving = open.step(last == 0 ? 0.016f : (now - last) / 1000f);
++            last = now;
++            float d = getResources().getDisplayMetrics().density;
++            float p = open.value();
++            float squash = open.velocity() * 2f * d * prefs.getInt("jelly_stretch", 100) / 100f;
++            float w = 160 * d + (getWidth() - 200 * d) * p + squash;
++            float h = 36 * d + 80 * d * p - squash * 0.4f;
++            float cx = getWidth() / 2f, top = 18 * d, r = Math.min(h / 2f, 36 * d);
++            paint.setColor(0xFF000000);
++            c.drawRoundRect(cx - w / 2, top, cx + w / 2, top + h, r, r, paint);
++            float shut = Math.max(0f, 1f - p * 2f);
++            c.drawCircle(cx - w / 2 - 24 * d, top + 18 * d, 18 * d * shut, paint);
++            c.drawCircle(cx + w / 2 + 24 * d, top + 18 * d, 18 * d * shut, paint);
++            paint.setColor(0xFF8A8A8E);
++            paint.setTextAlign(android.graphics.Paint.Align.CENTER);
++            paint.setTextSize(13 * d);
++            c.drawText("Нажми, чтобы увидеть анимацию", cx, getHeight() - 10 * d, paint);
++            if (moving) postInvalidateOnAnimation();
++        }
++    }
++
++    private void jellySwitch(LinearLayout card, String title, String text, String key, boolean def) {
++        ui.switchRow(card, title, text, flag(key, def), on -> prefs.edit().putBoolean(key, on).apply());
++    }
++
++    private void jellySlider(LinearLayout card, String title, String key, int min, int max, int def) {
++        int pad = Math.round(20 * getResources().getDisplayMetrics().density);
++        android.widget.TextView label = new android.widget.TextView(this);
++        label.setTextColor(0xFF8A8A8E);
++        label.setTextSize(15);
++        label.setPadding(pad, pad / 2, pad, 0);
++        android.widget.SeekBar seek = new android.widget.SeekBar(this);
++        seek.setPadding(pad, pad / 2, pad, pad / 2);
++        seek.setMax(max - min);
++        int value = prefs.getInt(key, def);
++        seek.setProgress(value - min);
++        label.setText(title + ": " + value);
++        seek.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
++            @Override public void onProgressChanged(android.widget.SeekBar s, int p, boolean user) {
++                label.setText(title + ": " + (p + min));
++                if (user) prefs.edit().putInt(key, p + min).apply();
++            }
++            @Override public void onStartTrackingTouch(android.widget.SeekBar s) { }
++            @Override public void onStopTrackingTouch(android.widget.SeekBar s) { }
++        });
++        card.addView(label);
++        card.addView(seek);
++    }
++
+     private void displayPage() {
+         subPage(getString(R.string.ui_appearance));
+         showPreview();
+diff --git a/instafull/build.gradle b/instafull/build.gradle
+new file mode 100644
+index 0000000..514e1b7
+--- /dev/null
++++ b/instafull/build.gradle
+@@ -0,0 +1,35 @@
++plugins {
++    id 'com.android.application'
++}
++
++android {
++    namespace 'dev.gurik.instafull'
++    compileSdk 36
++
++    defaultConfig {
++        applicationId 'dev.gurik.instafull'
++        minSdk 35
++        targetSdk 36
++        versionCode 10
++        versionName '1.9'
++    }
++
++    signingConfigs {
++        debug {
++            storeFile file('../app/island.p12')
++            storeType 'pkcs12'
++            storePassword 'android'
++            keyAlias 'androiddebugkey'
++            keyPassword 'android'
++        }
++    }
++
++    compileOptions {
++        sourceCompatibility JavaVersion.VERSION_17
++        targetCompatibility JavaVersion.VERSION_17
++    }
++}
++
++dependencies {
++    compileOnly files('../app/libs/xposed-api-82.jar')
++}
+diff --git a/instafull/src/main/AndroidManifest.xml b/instafull/src/main/AndroidManifest.xml
+new file mode 100644
+index 0000000..436a0a8
+--- /dev/null
++++ b/instafull/src/main/AndroidManifest.xml
+@@ -0,0 +1,16 @@
++<?xml version="1.0" encoding="utf-8"?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android">
++    <application android:label="InstaFull" android:hasCode="true">
++        <activity android:name=".Settings" android:exported="true" android:theme="@android:style/Theme.DeviceDefault">
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++            </intent-filter>
++        </activity>
++        <meta-data android:name="xposedsharedprefs" android:value="true" />
++        <meta-data android:name="xposedmodule" android:value="true" />
++        <meta-data android:name="xposeddescription" android:value="Instagram под строку состояния, как на iPhone" />
++        <meta-data android:name="xposedminversion" android:value="93" />
++        <meta-data android:name="xposedscope" android:resource="@array/scope" />
++    </application>
++</manifest>
+diff --git a/instafull/src/main/assets/xposed_init b/instafull/src/main/assets/xposed_init
+new file mode 100644
+index 0000000..13e3890
+--- /dev/null
++++ b/instafull/src/main/assets/xposed_init
+@@ -0,0 +1 @@
++dev.gurik.instafull.Hook
+diff --git a/instafull/src/main/java/dev/gurik/instafull/Blur.java b/instafull/src/main/java/dev/gurik/instafull/Blur.java
+new file mode 100644
+index 0000000..3f57374
+--- /dev/null
++++ b/instafull/src/main/java/dev/gurik/instafull/Blur.java
+@@ -0,0 +1,116 @@
++package dev.gurik.instafull;
++
++import android.content.Context;
++import android.content.res.Configuration;
++import android.graphics.BlendMode;
++import android.graphics.Canvas;
++import android.graphics.LinearGradient;
++import android.graphics.Paint;
++import android.graphics.RecordingCanvas;
++import android.graphics.RenderEffect;
++import android.graphics.RenderNode;
++import android.graphics.Shader;
++import android.view.View;
++import android.view.ViewGroup;
++import android.view.ViewTreeObserver;
++
++/** A strip that shows the screen behind it blurred, fading out smoothly towards its lower edge. */
++final class Blur extends View {
++    private final View[] sources;
++    private final RenderNode node = new RenderNode("instafull-blur");
++    private final Paint tint = new Paint();
++    private final int[] mine = new int[2];
++    private final int[] theirs = new int[2];
++    private int height;
++    private boolean drawing;
++    private final ViewTreeObserver.OnPreDrawListener follow = () -> {
++        // our own redraw also arrives here, so every second pass is skipped to let the screen rest
++        boolean own = asked();
++        setAsked(!own);
++        if (!own) invalidate();
++        return true;
++    };
++
++    Blur(Context context, View... sources) {
++        super(context);
++        this.sources = sources;
++    }
++
++    private boolean asked;
++
++    private boolean asked() {
++        return asked;
++    }
++
++    private void setAsked(boolean value) {
++        asked = value;
++    }
++
++    @Override protected void onAttachedToWindow() {
++        super.onAttachedToWindow();
++        getViewTreeObserver().addOnPreDrawListener(follow);
++        getViewTreeObserver().addOnScrollChangedListener(this::invalidate);
++    }
++
++    @Override protected void onDetachedFromWindow() {
++        getViewTreeObserver().removeOnPreDrawListener(follow);
++        super.onDetachedFromWindow();
++    }
++
++    private void shape(int w, int h) {
++        height = h;
++        float radius = 14 * getResources().getDisplayMetrics().density;
++        Shader mask = new LinearGradient(0, 0, 0, h, new int[] {0xFF000000, 0xF2000000, 0x00000000},
++                new float[] {0f, 0.55f, 1f}, Shader.TileMode.CLAMP);
++        node.setRenderEffect(RenderEffect.createBlendModeEffect(
++                RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP),
++                RenderEffect.createShaderEffect(mask), BlendMode.DST_IN));
++        boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
++                == Configuration.UI_MODE_NIGHT_YES;
++        // only a breath of shade, so white icons stay visible over a white post
++        tint.setShader(new LinearGradient(0, 0, 0, h, night ? 0x59000000 : 0x33000000, 0x00000000,
++                Shader.TileMode.CLAMP));
++    }
++
++    @Override protected void onDraw(Canvas canvas) {
++        int w = getWidth();
++        int h = getHeight();
++        if (drawing || w == 0 || h == 0 || !canvas.isHardwareAccelerated()) return;
++        if (h != height) shape(w, h);
++        drawing = true;
++        try {
++            getLocationInWindow(mine);
++            node.setPosition(0, 0, w, h);
++            RecordingCanvas record = node.beginRecording(w, h);
++            try {
++                for (View source : sources) {
++                    if (source.getVisibility() != VISIBLE) continue;
++                    source.getLocationInWindow(theirs);
++                    int save = record.save();
++                    record.translate(theirs[0] - mine[0], theirs[1] - mine[1]);
++                    source.draw(record);
++                    record.restoreToCount(save);
++                }
++            } finally {
++                node.endRecording();
++            }
++            canvas.drawRenderNode(node);
++            canvas.drawRect(0, 0, w, h, tint);
++        } finally {
++            drawing = false;
++        }
++    }
++
++    /** Adds a strip to {@code parent} from the screen's top edge down to {@code bottom}. */
++    static Blur attach(ViewGroup parent, int bottom, View... sources) {
++        int[] at = new int[2];
++        parent.getLocationInWindow(at);
++        Blur blur = new Blur(parent.getContext(), sources);
++        android.widget.FrameLayout.LayoutParams params =
++                new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, bottom);
++        params.topMargin = -at[1];
++        blur.setClickable(false);
++        parent.addView(blur, params);
++        return blur;
++    }
++}
+diff --git a/instafull/src/main/java/dev/gurik/instafull/Glass.java b/instafull/src/main/java/dev/gurik/instafull/Glass.java
+new file mode 100644
+index 0000000..b339ea2
+--- /dev/null
++++ b/instafull/src/main/java/dev/gurik/instafull/Glass.java
+@@ -0,0 +1,91 @@
++package dev.gurik.instafull;
++
++import android.animation.ObjectAnimator;
++import android.animation.PropertyValuesHolder;
++import android.animation.StateListAnimator;
++import android.content.res.Configuration;
++import android.content.res.Resources;
++import android.graphics.Canvas;
++import android.graphics.ColorFilter;
++import android.graphics.LinearGradient;
++import android.graphics.Paint;
++import android.graphics.PixelFormat;
++import android.graphics.RadialGradient;
++import android.graphics.Rect;
++import android.graphics.Shader;
++import android.graphics.drawable.Drawable;
++import android.view.View;
++import android.view.animation.OvershootInterpolator;
++
++/** One round button of clear glass: see-through middle, bright rim, reflection and a soft shadow. */
++final class Glass extends Drawable {
++    private final Resources resources;
++    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
++
++    private Glass(Resources resources) {
++        this.resources = resources;
++    }
++
++    /** Puts the circle behind a button and makes it sink under the finger and spring back. */
++    static void dress(View button) {
++        if (button.getBackground() instanceof Glass) return;
++        button.setBackground(new Glass(button.getResources()));
++        button.setOutlineProvider(null);
++        StateListAnimator press = new StateListAnimator();
++        press.addState(new int[] {android.R.attr.state_pressed}, scale(button, 0.82f, 110));
++        ObjectAnimator back = scale(button, 1f, 420);
++        back.setInterpolator(new OvershootInterpolator(3.5f));
++        press.addState(new int[0], back);
++        button.setStateListAnimator(press);
++    }
++
++    private static ObjectAnimator scale(View view, float to, int millis) {
++        ObjectAnimator animator = ObjectAnimator.ofPropertyValuesHolder(view,
++                PropertyValuesHolder.ofFloat(View.SCALE_X, to), PropertyValuesHolder.ofFloat(View.SCALE_Y, to));
++        animator.setDuration(millis);
++        return animator;
++    }
++
++    @Override
++    public void draw(Canvas canvas) {
++        Rect b = getBounds();
++        float d = resources.getDisplayMetrics().density;
++        boolean night = (resources.getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
++                == Configuration.UI_MODE_NIGHT_YES;
++        float radius = Math.min(21 * d, Math.min(b.width(), b.height()) / 2f);
++        float x = b.exactCenterX();
++        float y = b.exactCenterY();
++        // a clear body, so the blurred screen shows through the middle
++        paint.setShader(null);
++        paint.setStyle(Paint.Style.FILL);
++        paint.setColor(night ? 0x73303034 : 0x8CFFFFFF);
++        paint.setShadowLayer(14 * d, 0, 5 * d, 0x2E000000);
++        canvas.drawCircle(x, y, radius, paint);
++        paint.clearShadowLayer();
++        // light gathers towards the edge, as it does in a thick lens
++        paint.setColor(0xFFFFFFFF);
++        paint.setShader(new RadialGradient(x, y, radius,
++                new int[] {0x00FFFFFF, 0x00FFFFFF, night ? 0x40FFFFFF : 0xB3FFFFFF},
++                new float[] {0f, 0.62f, 1f}, Shader.TileMode.CLAMP));
++        canvas.drawCircle(x, y, radius, paint);
++        // a soft reflection across the upper half
++        paint.setShader(new LinearGradient(0, y - radius, 0, y,
++                night ? 0x33FFFFFF : 0x99FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
++        canvas.drawOval(x - radius * 0.68f, y - radius * 0.93f, x + radius * 0.68f, y - radius * 0.12f, paint);
++        // the rim catches light at the top left and bottom right, with a hint of colour
++        paint.setStyle(Paint.Style.STROKE);
++        paint.setStrokeWidth(1.3f * d);
++        paint.setShader(new LinearGradient(x - radius, y - radius, x + radius, y + radius,
++                new int[] {0xFFFFFFFF, 0x33BFE3FF, 0x14FFFFFF, 0x33FFD6EC, 0xE6FFFFFF},
++                null, Shader.TileMode.CLAMP));
++        canvas.drawCircle(x, y, radius - 0.7f * d, paint);
++        paint.setShader(null);
++        paint.setStrokeWidth(0.6f * d);
++        paint.setColor(0x1F000000);
++        canvas.drawCircle(x, y, radius, paint);
++    }
++
++    @Override public void setAlpha(int alpha) { }
++    @Override public void setColorFilter(ColorFilter filter) { }
++    @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
++}
+diff --git a/instafull/src/main/java/dev/gurik/instafull/Hook.java b/instafull/src/main/java/dev/gurik/instafull/Hook.java
+new file mode 100644
+index 0000000..78ef2ce
+--- /dev/null
++++ b/instafull/src/main/java/dev/gurik/instafull/Hook.java
+@@ -0,0 +1,340 @@
++package dev.gurik.instafull;
++
++import android.app.Activity;
++import android.view.View;
++import android.view.ViewGroup;
++import android.view.ViewParent;
++import android.view.Window;
++import android.view.WindowInsets;
++import android.widget.AbsListView;
++import android.widget.ScrollView;
++
++import java.util.WeakHashMap;
++
++import de.robv.android.xposed.IXposedHookLoadPackage;
++import de.robv.android.xposed.XC_MethodHook;
++import de.robv.android.xposed.XSharedPreferences;
++import de.robv.android.xposed.XposedBridge;
++import de.robv.android.xposed.XposedHelpers;
++import de.robv.android.xposed.callbacks.XC_LoadPackage;
++
++/** Lets Instagram's feed scroll under a transparent status bar. At rest nothing moves. */
++public final class Hook implements IXposedHookLoadPackage {
++    private static final WeakHashMap<View, Boolean> WATCHED = new WeakHashMap<>();
++    private static final WeakHashMap<View, Boolean> MOVED = new WeakHashMap<>();
++
++    private static XSharedPreferences prefs;
++    private static final WeakHashMap<View, Boolean> HEADERS = new WeakHashMap<>();
++
++    private static java.lang.ref.WeakReference<View> feed = new java.lang.ref.WeakReference<>(null);
++
++    private static void follow(View header, int bar) {
++        header.getViewTreeObserver().addOnPreDrawListener(() -> {
++            int[] at = new int[2];
++            header.getLocationInWindow(at);
++            float shown = (at[1] + header.getHeight() - bar) / (float) Math.max(1, header.getHeight());
++            View list = feed.get();
++            if (on("topOnly", true) && header.getClass().getSimpleName().startsWith("MainFeed")
++                    && list != null && list.isShown()) {
++                // Instagram brings its title back on any upward swipe: keep it for the very top only
++                int wanted = list.canScrollVertically(-1) ? View.INVISIBLE : View.VISIBLE;
++                if (header.getVisibility() != wanted) header.setVisibility(wanted);
++            }
++            header.setAlpha(Math.max(0f, Math.min(1f, shown)));
++            return true;
++        });
++    }
++    private static boolean greeted;
++
++    private static boolean on(String key, boolean def) {
++        return prefs == null ? def : prefs.getBoolean(key, def);
++    }
++
++    @Override
++    public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) {
++        if (!"com.instagram.android".equals(lpparam.packageName)) return;
++        prefs = new XSharedPreferences("dev.gurik.instafull", "prefs");
++        try {
++            XposedHelpers.findAndHookMethod("android.view.InsetsController", lpparam.classLoader,
++                    "setSystemBarsAppearance", int.class, int.class, new XC_MethodHook() {
++                        @Override
++                        protected void beforeHookedMethod(MethodHookParam param) {
++                            if (!on("enabled", true) || !on("white", true)) return;
++                            int light = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
++                            param.args[0] = (int) param.args[0] & ~light;
++                            param.args[1] = (int) param.args[1] | light;
++                        }
++                    });
++            XposedHelpers.findAndHookMethod(View.class, "setSystemUiVisibility", int.class, new XC_MethodHook() {
++                @Override
++                protected void beforeHookedMethod(MethodHookParam param) {
++                    if (on("enabled", true) && on("white", true)) {
++                        param.args[0] = (int) param.args[0] & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
++                    }
++                }
++            });
++        } catch (Throwable t) {
++            XposedBridge.log("InstaFull: icon colour: " + t);
++        }
++        XposedHelpers.findAndHookMethod(Activity.class, "onResume", new XC_MethodHook() {
++            @Override
++            protected void afterHookedMethod(MethodHookParam param) {
++                Activity activity = (Activity) param.thisObject;
++                Window window = activity.getWindow();
++                View decor = window.getDecorView();
++                prefs.reload();
++                if (!greeted) {
++                    greeted = true;
++                    android.widget.Toast.makeText(activity, "InstaFull работает", android.widget.Toast.LENGTH_SHORT).show();
++                }
++                if (on("report", false)) decor.postDelayed(() -> report(activity, decor), 12000);
++                if (WATCHED.put(decor, true) != null) return;
++                decor.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
++                    try {
++                        apply(window, decor);
++                    } catch (Throwable t) {
++                        XposedBridge.log("InstaFull: " + t);
++                    }
++                });
++            }
++        });
++    }
++
++    @SuppressWarnings("deprecation")
++    private static void apply(Window window, View decor) {
++        if (!on("enabled", true)) return;
++        WindowInsets insets = decor.getRootWindowInsets();
++        if (insets == null) return;
++        int bar = insets.getInsets(WindowInsets.Type.statusBars()).top;
++        if (bar <= 0) return;
++        window.setStatusBarColor(0);
++        window.setStatusBarContrastEnforced(false);
++        walk(decor, bar, decor.getHeight());
++        if (on("blur", true)) soften(decor, bar);
++        if (on("white", true)) {
++            android.view.WindowInsetsController icons = window.getInsetsController();
++            if (icons != null) {
++                icons.setSystemBarsAppearance(0, android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
++            }
++        }
++    }
++
++    private static final WeakHashMap<View, Blur> STRIPS = new WeakHashMap<>();
++    private static final WeakHashMap<View, Blur> CHAT_STRIPS = new WeakHashMap<>();
++
++    /** Blurs what runs under the status bar. Chats have their own, taller strip. */
++    private static void soften(View decor, int bar) {
++        if (!(decor instanceof ViewGroup)) return;
++        ViewGroup root = (ViewGroup) decor;
++        Blur strip = STRIPS.get(decor);
++        if (strip == null && root.getChildCount() > 0) {
++            strip = Blur.attach(root, Math.round(bar * 1.35f), root.getChildAt(0));
++            STRIPS.put(decor, strip);
++        }
++        if (strip == null) return;
++        Blur chat = CHAT_STRIPS.get(decor);
++        int wanted = chat != null && chat.isShown() ? View.GONE : View.VISIBLE;
++        if (strip.getVisibility() != wanted) strip.setVisibility(wanted);
++    }
++
++    private static final WeakHashMap<View, Boolean> DRESSED = new WeakHashMap<>();
++
++    /** A full-width row right under the bar that holds an avatar between its buttons. */
++    private static boolean isChatHeader(ViewGroup view, int[] at, int bar) {
++        if (at[0] != 0 || Math.abs(at[1] - bar) > 3 || view.getChildCount() < 3) return false;
++        float d = view.getResources().getDisplayMetrics().density;
++        if (view.getHeight() < 40 * d || view.getHeight() > 80 * d) return false;
++        for (int i = 0; i < view.getChildCount(); i++) {
++            if (view.getChildAt(i).getClass().getSimpleName().contains("Avatar")) return true;
++        }
++        return false;
++    }
++
++    private static void dressChat(ViewGroup header) {
++        header.setBackground(null);
++        // back on the left, and each button on the right, gets its own circle
++        Glass.dress(header.getChildAt(0));
++        View last = header.getChildAt(header.getChildCount() - 1);
++        if (last instanceof ViewGroup) {
++            ViewGroup buttons = (ViewGroup) last;
++            buttons.setClipChildren(false);
++            for (int i = 0; i < buttons.getChildCount(); i++) Glass.dress(buttons.getChildAt(i));
++        }
++        header.setClipChildren(false);
++        // the whole row sits a little lower, and back moves in from the edge (about 2 mm)
++        float d = header.getResources().getDisplayMetrics().density;
++        for (int i = 0; i < header.getChildCount(); i++) header.getChildAt(i).setTranslationY(9 * d);
++        header.getChildAt(0).setTranslationX(12 * d);
++        if (!on("under", true) || !(header.getParent() instanceof ViewGroup)) return;
++        // let the messages run behind the capsules
++        ViewGroup parent = (ViewGroup) header.getParent();
++        for (int i = parent.indexOfChild(header) + 1; i < parent.getChildCount(); i++) {
++            View body = parent.getChildAt(i);
++            int[] at = new int[2];
++            body.getLocationInWindow(at);
++            ViewGroup.LayoutParams params = body.getLayoutParams();
++            if (body.getHeight() > parent.getHeight() / 2 && at[1] > 0
++                    && params instanceof ViewGroup.MarginLayoutParams && DRESSED.put(body, true) == null) {
++                ((ViewGroup.MarginLayoutParams) params).topMargin -= at[1];
++                body.setLayoutParams(params);
++                header.setTranslationZ(20f);
++                header.setOutlineProvider(null);
++                if (on("blur", true) && parent instanceof android.widget.FrameLayout
++                        && CHAT_STRIPS.get(header.getRootView()) == null) {
++                    View decor = header.getRootView();
++                    java.util.List<View> behind = new java.util.ArrayList<>();
++                    for (int j = 0; j < parent.getChildCount(); j++) {
++                        View child = parent.getChildAt(j);
++                        if (child != header && !(child instanceof Blur)) behind.add(child);
++                    }
++                    int[] top = new int[2];
++                    header.getLocationInWindow(top);
++                    Blur strip = Blur.attach(parent, top[1] + Math.round(header.getHeight() * 1.35f),
++                            behind.toArray(new View[0]));
++                    strip.setTranslationZ(10f);
++                    strip.setOutlineProvider(null);
++                    CHAT_STRIPS.put(decor, strip);
++                }
++                for (ViewParent p = parent; p instanceof ViewGroup; p = p.getParent()) {
++                    ((ViewGroup) p).setClipChildren(false);
++                    ((ViewGroup) p).setClipToPadding(false);
++                }
++            }
++        }
++    }
++
++    private static final WeakHashMap<View, java.lang.ref.WeakReference<View>> MESSAGES = new WeakHashMap<>();
++
++    private static boolean isComposer(View view, int[] at, int screen) {
++        float d = view.getResources().getDisplayMetrics().density;
++        return view.getHeight() > 40 * d && view.getHeight() < 100 * d
++                && view.getWidth() >= view.getRootView().getWidth() - 2
++                && at[1] > screen * 0.6f;
++    }
++
++    /** Puts a glass pill behind the message bar and lets it show through the bar's light parts. */
++    private static void dressComposer(View bar) {
++        java.lang.ref.WeakReference<View> messages = MESSAGES.get(bar.getRootView());
++        View behind = messages == null ? null : messages.get();
++        if (behind == null || !(bar.getParent() instanceof View)) return;
++        View host = (View) bar.getParent();
++        boolean night = (bar.getResources().getConfiguration().uiMode
++                & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
++                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
++        // in the dark theme the bar's icons are light, and this filter would erase them
++        if (night || host.getBackground() instanceof Pane) return;
++        float d = bar.getResources().getDisplayMetrics().density;
++        host.setBackground(new Pane(host, behind, 8 * d));
++        // white and light grey turn transparent, dark icons, grey text and the blue button stay
++        android.graphics.Paint filter = new android.graphics.Paint();
++        filter.setColorFilter(new android.graphics.ColorMatrixColorFilter(new float[] {
++                1, 0, 0, 0, 0,
++                0, 1, 0, 0, 0,
++                0, 0, 1, 0, 0,
++                -0.9f, -1.8f, -0.3f, 3, -90}));
++        bar.setLayerType(View.LAYER_TYPE_HARDWARE, filter);
++    }
++
++    private static void walk(View view, int bar, int screen) {
++        if (view.getVisibility() != View.VISIBLE) return;
++        int[] at = new int[2];
++        view.getLocationInWindow(at);
++        boolean group = view instanceof ViewGroup;
++        boolean leaf = !group || ((ViewGroup) view).getChildCount() == 0;
++        if (view.getClass().getSimpleName().equals("ComposeView") && view.getHeight() > screen / 2) {
++            MESSAGES.put(view.getRootView(), new java.lang.ref.WeakReference<>(view));
++        }
++        if (view.getClass().getSimpleName().equals("ComposeView") && on("composer", true)
++                && isComposer(view, at, screen)) {
++            dressComposer(view);
++        }
++        if (view.getClass().getSimpleName().equals("MainFeedRecyclerView")) {
++            feed = new java.lang.ref.WeakReference<>(view);
++        }
++        if (group && on("chat", true) && isChatHeader((ViewGroup) view, at, bar)) {
++            dressChat((ViewGroup) view);
++        }
++        // the painted strip behind the clock, and the hairline under it
++        if (on("clear", true) && view.getBackground() != null && (leaf || at[1] <= 1 && view.getHeight() <= bar + 3)) {
++            if (at[1] <= 1 && view.getHeight() > 0 && view.getHeight() <= bar + 3) view.setBackground(null);
++            else if (Math.abs(at[1] - bar) <= 3 && view.getHeight() > 0 && view.getHeight() <= 4) view.setAlpha(0f);
++        }
++        // the feed already reaches the screen's top but cuts its rows off at the padding: stop every
++        // large container from clipping what scrolls into the bar
++        if (group && on("scroll", true) && view.getHeight() > screen / 2 && at[1] <= bar + 3) {
++            ViewGroup large = (ViewGroup) view;
++            large.setClipChildren(false);
++            large.setClipToPadding(false);
++            large.setClipBounds(null);
++            large.setClipToOutline(false);
++        }
++        // Instagram's header slides up as the feed scrolls; fade it so it does not cross the clock
++        if (on("scroll", true) && view.getClass().getSimpleName().endsWith("ActionBar")
++                && view.getHeight() > 0 && HEADERS.put(view, true) == null) {
++            follow(view, bar);
++        }
++        // the feed may start right under the bar or under Instagram's own header
++        int reach = Math.round(70 * view.getResources().getDisplayMetrics().density);
++        if (group && on("scroll", true) && isList(view) && at[1] >= bar - 3 && at[1] <= bar + reach
++                && view.getHeight() > screen / 2 && MOVED.put(view, true) == null) {
++            extend((ViewGroup) view, at[1]);
++        }
++        if (group) {
++            ViewGroup parent = (ViewGroup) view;
++            for (int i = 0; i < parent.getChildCount(); i++) walk(parent.getChildAt(i), bar, screen);
++        }
++    }
++
++    private static boolean isList(View view) {
++        if (view instanceof AbsListView || view instanceof ScrollView) return true;
++        for (Class<?> c = view.getClass(); c != null; c = c.getSuperclass()) {
++            if (c.getName().endsWith("RecyclerView")) return true;
++        }
++        return view.canScrollVertically(1) || view.canScrollVertically(-1);
++    }
++
++    /** Copies the shape of the screen (class names and sizes only, no text) so the rules can be fitted to it. */
++    private static void report(Activity activity, View decor) {
++        StringBuilder out = new StringBuilder("InstaFull " + activity.getClass().getSimpleName() + " h=" + decor.getHeight() + "\n");
++        describe(decor, 0, out);
++        android.content.ClipboardManager clip = activity.getSystemService(android.content.ClipboardManager.class);
++        clip.setPrimaryClip(android.content.ClipData.newPlainText("InstaFull",
++                out.length() > 30000 ? out.substring(0, 30000) : out.toString()));
++        android.widget.Toast.makeText(activity, "Отчёт скопирован, вставь его в чат", android.widget.Toast.LENGTH_LONG).show();
++    }
++
++    /** Only views that are large or reach the top of the screen matter here. */
++    private static void describe(View view, int depth, StringBuilder out) {
++        if (view.getVisibility() != View.VISIBLE || depth > 24) return;
++        int[] at = new int[2];
++        view.getLocationInWindow(at);
++        if (at[1] < 450 || at[1] > 1900 || view.getHeight() > 1200) {
++            out.append(depth).append(' ').append(view.getClass().getSimpleName())
++                    .append(" x=").append(at[0]).append(" w=").append(view.getWidth())
++                    .append(view.isClickable() ? " click" : "")
++                    .append(" y=").append(at[1]).append(" h=").append(view.getHeight())
++                    .append(" pt=").append(view.getPaddingTop())
++                    .append(view.getBackground() != null ? " bg" : "")
++                    .append(view.canScrollVertically(1) || view.canScrollVertically(-1) ? " scroll" : "")
++                    .append('\n');
++        }
++        if (view instanceof ViewGroup) {
++            ViewGroup group = (ViewGroup) view;
++            for (int i = 0; i < group.getChildCount(); i++) describe(group.getChildAt(i), depth + 1, out);
++        }
++    }
++
++    /** Grows the list up to the screen's edge and pads it by the same amount, so its first row stays put. */
++    private static void extend(ViewGroup list, int bar) {
++        ViewGroup.LayoutParams params = list.getLayoutParams();
++        if (!(params instanceof ViewGroup.MarginLayoutParams)) return;
++        ((ViewGroup.MarginLayoutParams) params).topMargin -= bar;
++        list.setPadding(list.getPaddingLeft(), list.getPaddingTop() + bar, list.getPaddingRight(), list.getPaddingBottom());
++        list.setClipToPadding(false);
++        list.setLayoutParams(params);
++        for (ViewParent p = list.getParent(); p instanceof ViewGroup; p = p.getParent()) {
++            ((ViewGroup) p).setClipChildren(false);
++            ((ViewGroup) p).setClipToPadding(false);
++        }
++    }
++}
+diff --git a/instafull/src/main/java/dev/gurik/instafull/Pane.java b/instafull/src/main/java/dev/gurik/instafull/Pane.java
+new file mode 100644
+index 0000000..878d11b
+--- /dev/null
++++ b/instafull/src/main/java/dev/gurik/instafull/Pane.java
+@@ -0,0 +1,109 @@
++package dev.gurik.instafull;
++
++import android.content.res.Configuration;
++import android.graphics.Canvas;
++import android.graphics.ColorFilter;
++import android.graphics.LinearGradient;
++import android.graphics.Paint;
++import android.graphics.Path;
++import android.graphics.PixelFormat;
++import android.graphics.RecordingCanvas;
++import android.graphics.RectF;
++import android.graphics.RenderEffect;
++import android.graphics.RenderNode;
++import android.graphics.Shader;
++import android.graphics.drawable.Drawable;
++import android.view.View;
++
++/** The message bar as a glass pill: the messages behind it blurred, a veil and a bright rim on top. */
++final class Pane extends Drawable {
++    private final View host;
++    private final java.lang.ref.WeakReference<View> behind;
++    private final RenderNode node = new RenderNode("instafull-pane");
++    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
++    private final Path clip = new Path();
++    private final RectF rect = new RectF();
++    private boolean drawing;
++
++    private final float inset;
++
++    Pane(View host, View behind, float inset) {
++        this.inset = inset;
++        this.host = host;
++        this.behind = new java.lang.ref.WeakReference<>(behind);
++    }
++
++    @Override
++    public void draw(Canvas canvas) {
++        int w = Math.round(host.getWidth() - 2 * inset);
++        int h = Math.round(host.getHeight() - 2 * inset);
++        if (w <= 0 || h <= 0 || drawing) return;
++        int outer = canvas.save();
++        canvas.translate(inset, inset);
++        float d = host.getResources().getDisplayMetrics().density;
++        boolean night = (host.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
++                == Configuration.UI_MODE_NIGHT_YES;
++        rect.set(0, 0, w, h);
++        float radius = Math.min(h / 2f, 26 * d);
++        clip.reset();
++        clip.addRoundRect(rect, radius, radius, Path.Direction.CW);
++        paint.setShader(null);
++        paint.setStyle(Paint.Style.FILL);
++        paint.setColor(night ? 0xFF1C1C1E : 0xFFF6F6F8);
++        paint.setShadowLayer(14 * d, 0, 4 * d, 0x30000000);
++        canvas.drawRoundRect(rect, radius, radius, paint);
++        paint.clearShadowLayer();
++
++        int save = canvas.save();
++        canvas.clipPath(clip);
++        View source = behind.get();
++        if (source != null && canvas.isHardwareAccelerated()) {
++            drawing = true;
++            try {
++                int[] mine = new int[2];
++                int[] theirs = new int[2];
++                host.getLocationInWindow(mine);
++                source.getLocationInWindow(theirs);
++                node.setPosition(0, 0, w, h);
++                node.setRenderEffect(RenderEffect.createBlurEffect(16 * d, 16 * d, Shader.TileMode.CLAMP));
++                RecordingCanvas record = node.beginRecording(w, h);
++                try {
++                    record.drawColor(night ? 0xFF000000 : 0xFFFFFFFF);
++                    record.translate(theirs[0] - mine[0] - inset, theirs[1] - mine[1] - inset);
++                    source.draw(record);
++                } finally {
++                    node.endRecording();
++                }
++                canvas.drawRenderNode(node);
++            } finally {
++                drawing = false;
++            }
++        }
++        paint.setColor(night ? 0x8C2A2A2E : 0x80FFFFFF);
++        canvas.drawRect(rect, paint);
++        // reflection along the top edge
++        paint.setColor(0xFFFFFFFF);
++        paint.setShader(new LinearGradient(0, 0, 0, h * 0.5f, night ? 0x26FFFFFF : 0x8CFFFFFF, 0x00FFFFFF,
++                Shader.TileMode.CLAMP));
++        canvas.drawRect(0, 0, w, h * 0.5f, paint);
++        canvas.restoreToCount(save);
++
++        paint.setStyle(Paint.Style.STROKE);
++        paint.setStrokeWidth(1.4f * d);
++        paint.setShader(new LinearGradient(0, 0, w * 0.35f, h * 2f,
++                new int[] {0xFFFFFFFF, 0x40BFE3FF, 0x1AFFFFFF, 0x40FFD6EC, 0xE6FFFFFF},
++                null, Shader.TileMode.MIRROR));
++        rect.inset(0.7f * d, 0.7f * d);
++        canvas.drawRoundRect(rect, radius, radius, paint);
++        paint.setShader(null);
++        paint.setStrokeWidth(0.6f * d);
++        paint.setColor(0x24000000);
++        rect.inset(-0.7f * d, -0.7f * d);
++        canvas.drawRoundRect(rect, radius, radius, paint);
++        canvas.restoreToCount(outer);
++    }
++
++    @Override public void setAlpha(int alpha) { }
++    @Override public void setColorFilter(ColorFilter filter) { }
++    @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
++}
+diff --git a/instafull/src/main/java/dev/gurik/instafull/Settings.java b/instafull/src/main/java/dev/gurik/instafull/Settings.java
+new file mode 100644
+index 0000000..2c95ced
+--- /dev/null
++++ b/instafull/src/main/java/dev/gurik/instafull/Settings.java
+@@ -0,0 +1,67 @@
++package dev.gurik.instafull;
++
++import android.app.Activity;
++import android.content.Context;
++import android.content.SharedPreferences;
++import android.os.Bundle;
++import android.widget.LinearLayout;
++import android.widget.ScrollView;
++import android.widget.Switch;
++import android.widget.TextView;
++
++/** The module's own screen. The hook reads these switches from inside Instagram. */
++public final class Settings extends Activity {
++    private SharedPreferences prefs;
++
++    @Override
++    @SuppressWarnings("deprecation")
++    protected void onCreate(Bundle state) {
++        super.onCreate(state);
++        try {
++            prefs = getSharedPreferences("prefs", Context.MODE_WORLD_READABLE);
++        } catch (SecurityException e) {
++            prefs = null;
++        }
++        LinearLayout page = new LinearLayout(this);
++        page.setOrientation(LinearLayout.VERTICAL);
++        int pad = Math.round(24 * getResources().getDisplayMetrics().density);
++        page.setPadding(pad, pad * 3, pad, pad);
++        text(page, "InstaFull", 30);
++        if (prefs == null) {
++            text(page, "Модуль не включён. Включи InstaFull в LSPosed и открой приложение заново.", 16);
++        } else {
++            text(page, "Модуль включён. После изменений останови Instagram и открой заново.", 15);
++            toggle(page, "Модуль работает", "enabled", true);
++            toggle(page, "Прозрачная строка состояния", "clear", true);
++            toggle(page, "Лента прокручивается под часами", "scroll", true);
++            toggle(page, "Белые часы и значки", "white", true);
++            toggle(page, "Чат: круглые кнопки с анимацией", "chat", true);
++            toggle(page, "Плавное размытие сверху", "blur", true);
++            toggle(page, "Чат: стеклянная строка сообщения", "composer", true);
++            toggle(page, "Шапка Instagram только в самом верху", "topOnly", true);
++            toggle(page, "Чат: сообщения под шапкой", "under", true);
++            toggle(page, "Сделать отчёт (через 12 секунд после открытия Instagram)", "report", false);
++        }
++        ScrollView scroll = new ScrollView(this);
++        scroll.addView(page);
++        setContentView(scroll);
++    }
++
++    private void text(LinearLayout page, String value, int size) {
++        TextView view = new TextView(this);
++        view.setText(value);
++        view.setTextSize(size);
++        view.setPadding(0, 0, 0, size);
++        page.addView(view);
++    }
++
++    private void toggle(LinearLayout page, String label, String key, boolean def) {
++        Switch view = new Switch(this);
++        view.setText(label);
++        view.setTextSize(17);
++        view.setPadding(0, 28, 0, 28);
++        view.setChecked(prefs.getBoolean(key, def));
++        view.setOnCheckedChangeListener((button, checked) -> prefs.edit().putBoolean(key, checked).apply());
++        page.addView(view);
++    }
++}
+diff --git a/instafull/src/main/res/values/scope.xml b/instafull/src/main/res/values/scope.xml
+new file mode 100644
+index 0000000..3cb62d1
+--- /dev/null
++++ b/instafull/src/main/res/values/scope.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string-array name="scope">
++        <item>com.instagram.android</item>
++    </string-array>
++</resources>
+diff --git a/settings.gradle b/settings.gradle
+index f9c2497..0441c10 100644
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -14,3 +14,4 @@ dependencyResolutionManagement {
+ }
+ rootProject.name = "DynamicIsland"
+ include ':app'
++include ':instafull'
